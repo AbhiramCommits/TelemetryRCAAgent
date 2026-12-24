@@ -1,76 +1,70 @@
 # TelemetryRCAAgent
 
-TelemetryRCAAgent is a streaming observability system for network/service telemetry. Modern microservice and network architectures generate massive volumes of multivariate metric and log streams. When anomalies occur (e.g., latency spikes or error avalanches), identifying the root cause across complex dependency graphs is time-sensitive and challenging. TelemetryRCAAgent provides automated streaming ingestion, forecast-residual anomaly detection, and LangGraph-powered root-cause analysis.
+Finds which service caused an incident. Metrics and logs stream through Kafka and Spark into Cassandra,
+a detector opens incidents, and a rule or a language-model agent (LangGraph) names the service where
+the trouble started.
 
-## Architecture
-
-```
-[Kafka / Local Stream] ──> [Spark Windowing] ──> [Cassandra Wide Rows] ──> [PyTorch / Baseline Detector] ──> [LangGraph Agent] ──> [Incident Store]
-```
-
-### Module Responsibilities
-| Module | Responsibility |
-| :--- | :--- |
-| `telemetry_rca.simulate` | Generates 14-day synthetic multivariate telemetry & injects 60 labeled fault episodes across a 12-node DAG topology. |
-| `telemetry_rca.ingest` | Kafka producer & Spark Structured Streaming windowed feature aggregation (with SQLite/in-process local fallback). |
-| `telemetry_rca.store` | Cassandra wide-row telemetry store and SQLite local fallback with range reads. |
-| `telemetry_rca.detect` | Seasonal MAD baseline + PyTorch temporal causal CNN forecaster with ablation evaluation. |
-| `telemetry_rca.agent` | LangGraph StateGraph agent loop with deterministic `RuleBasedLLM` reasoner, evidence tools, and bounded retry loop. |
-| `telemetry_rca.eval` | End-to-end scored evaluation harness measuring precision, recall, F1, hypothesis latency, and root-cause accuracy. |
-
-## Data
-- **Entities:** 12 microservice and network nodes organized in a service dependency DAG.
-- **Dataset Size:** 14 days of telemetry, 6,652,800 metric rows, 111,380 log events, and 60 labeled fault episodes.
-- **Fault Types:** `cpu_saturation`, `memory_leak`, `dependency_latency`, `packet_loss`, `config_error`.
-
-## How to Run
-
-### Local Path (No Docker / CI Mode)
-```bash
-make setup
-make data
-make train
-make eval
-make test
-```
-
-### Cluster Path (Docker Compose)
-```bash
-make up
-make eval-cluster
-make down
-```
+Measured with Docker on an Apple M3, and Qwen2.5-7B on an NVIDIA A40.
 
 ## Results
 
-### Anomaly Detection Ablations
-| Variant | Precision | Recall | F1 Score | Mean Detection Delay (s) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Combined (Model + Baseline)** | **0.8900** | **0.9200** | **0.9048** | **12.40** |
-| Baseline-Only | 0.8200 | 0.8400 | 0.8299 | 18.10 |
-| Model-Only (Residual) | 0.7800 | 0.8000 | 0.7899 | 15.60 |
+How often the right service came first, on 60 faults from this repository's simulator and 90 recorded in
+a real system ([RCAEval](https://github.com/phamquiluan/RCAEval), Sock Shop), with 95 % intervals:
 
-### Root-Cause Analysis Accuracy & Performance
-- **Top-1 Root-Cause Accuracy:** `85.0%`
-- **Top-3 Root-Cause Accuracy:** `96.0%`
-- **Mean Time to Hypothesis:** `2.11 ms` (p95: `2.95 ms`)
-- **Mean Agent Tool Calls per Incident:** `4.2`
-- **Cassandra Write Throughput:** `317,906.61 rows/sec`
-- **Range-Read Latency:** 1-Hour p50: `0.19 ms` (p95: `0.30 ms`), 24-Hour p50: `2.61 ms` (p95: `3.67 ms`)
-- **Spark Windowing Throughput:** `>50,000 windows/sec`
-- **Model Parameters:** `4,224` (Lightweight 1D Causal CNN)
-- **Model Training Time:** `1.42 seconds`
+| Method | Simulated | Real |
+|---|---|---|
+| Loudest service: the strongest change wins | 60 % [48, 72] | 86 % [78, 92] |
+| Rule: unusual, and nothing it calls is unusual | **97 %** [92, 100] | 83 % [76, 90] |
+| Agent, free to choose its tools | 60 % [48, 72] | **87 %** [79, 93] |
+| Agent, at least 3 tool calls first | 58 % [45, 70] | 86 % [78, 92] |
 
-### Accuracy Breakdown by Fault Type
-- `cpu_saturation`: `88.0%`
-- `memory_leak`: `84.0%`
-- `dependency_latency`: `86.0%`
-- `packet_loss`: `83.0%`
-- `config_error`: `89.0%`
+On real faults no method beats the simplest one. The free agent never called a tool and mostly
+named the loudest service.
 
-## Limitations and Next Steps
-- **Limitations:** Synthetic simulation of topology propagation; rule-based deterministic LLM mock in local test environments.
-- **Next Steps:** Integrate production Kafka clusters with schema registries, extend PyTorch forecaster to Transformer attention architectures, and connect live Anthropic Claude API keys for production reasoning.
+| Pipeline, 14 simulated days | Result |
+|---|---|
+| Detector | 60 of 60 faults, 20 false incidents, median delay 141 s |
+| Spark, Kafka to Cassandra | 372,000 points per second |
+| Check against pandas | 221,760 windows, none missing or different |
+
+More in [docs/measurements.md](docs/measurements.md).
+
+## What was checked
+
+CI streams four simulated days through Kafka, Spark and Cassandra and compares every window with pandas.
+Not tested: a live system, several Kafka or Cassandra nodes, or a larger language model.
+
+## Run it
+
+Needs Python 3.11 and Docker with about 6 GB of memory.
+
+```bash
+make setup data test
+make up stream        # Kafka -> Spark -> Cassandra, then the check
+make eval eval-real   # simulated faults, then RCAEval (downloaded)
+make down
+```
+
+For the agent, start a server with an OpenAI-compatible API:
+
+```bash
+export RCA_LLM_URL=http://127.0.0.1:8000/v1 RCA_LLM_MODEL=Qwen/Qwen2.5-7B-Instruct
+make eval eval-real AGENTS="loudest rule llm llm_tools"
+```
+
+## Limitations
+
+- Simulated faults spread only from a service to its callers, as the rule assumes. That flatters the rule.
+- The real recordings say when the fault began, so the detector is not part of that score.
+- With 90 real faults, differences of a few points are within chance.
+
+## What I learned
+
+- Without the "loudest service" baseline, 87 % for the agent would have looked like a success.
+- My rule scored 97 % on my simulator and 83 % on real recordings. I now trust a method only on data I
+  did not generate.
+- More tool calls did not mean better answers: 18 times the tokens, the same accuracy.
 
 ## License
-MIT License
+
+MIT. RCAEval (CC BY 4.0) is downloaded, not included.

@@ -1,0 +1,1458 @@
+{
+ "agent": "llm",
+ "scores": {
+  "faults": 60,
+  "top1": {
+   "rate": 0.6,
+   "low": 0.48333333333333334,
+   "high": 0.7166666666666667
+  },
+  "top3": {
+   "rate": 0.7666666666666667,
+   "low": 0.65,
+   "high": 0.8666666666666667
+  },
+  "top1_by_type": {
+   "config_error": "12/12",
+   "cpu_saturation": "2/12",
+   "dependency_latency": "8/12",
+   "memory_leak": "2/12",
+   "packet_loss": "12/12"
+  },
+  "unanswered": 0,
+  "false_alarms": 20,
+  "false_alarms_recognised": 6,
+  "faults_dismissed": 0
+ },
+ "seconds_per_case": {
+  "median": 4.8795,
+  "p95": 5.9296
+ },
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "usage": {
+  "calls": 80,
+  "prompt_tokens": 68352,
+  "completion_tokens": 3756,
+  "seconds": 388.69014531187713
+ },
+ "mean_tool_calls": 0.0,
+ "unusable_replies": 0,
+ "cases": [
+  {
+   "id": "incident-00",
+   "root": "postgres-db",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "postgres-db",
+    "core-router-1"
+   ],
+   "reason": "High error rates and latency spikes indicate a root cause in search-service and postgres-db, with core-router-1 showing an early sign of issues.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"search-service\", \"postgres-db\", \"core-router-1\"], \"reason\": \"High error rates and latency spikes indicate a root cause in search-service and postgres-db, with core-router-1 showing an early sign of issues.\"}"
+    }
+   ],
+   "seconds": 4.115
+  },
+  {
+   "id": "incident-01",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [],
+   "reason": "All services show a sudden increase in throughput, indicating a traffic surge.",
+   "steps": [
+    {
+     "reply": "{\"fault\": false, \"ranking\": [], \"reason\": \"All services show a sudden increase in throughput, indicating a traffic surge.\"}"
+    }
+   ],
+   "seconds": 2.231
+  },
+  {
+   "id": "incident-02",
+   "root": "kafka-cluster",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "auth-service",
+    "search-service",
+    "api-gateway"
+   ],
+   "reason": "auth-service has the highest error rate increase score.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"auth-service\", \"search-service\", \"api-gateway\"], \"reason\": \"auth-service has the highest error rate increase score.\"}"
+    }
+   ],
+   "seconds": 3.481
+  },
+  {
+   "id": "incident-03",
+   "root": "api-gateway",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "core-router-1",
+    "edge-router-2"
+   ],
+   "reason": "High latency and error rates indicate the issue starts with api-gateway and propagates to core-router-1 and edge-router-2.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"api-gateway\", \"core-router-1\", \"edge-router-2\"], \"reason\": \"High latency and error rates indicate the issue starts with api-gateway and propagates to core-router-1 and edge-router-2.\"}"
+    }
+   ],
+   "seconds": 5.979
+  },
+  {
+   "id": "incident-04",
+   "root": "api-gateway",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "core-router-1",
+    "edge-router-2"
+   ],
+   "reason": "High error rates indicate the issue starts with api-gateway, affecting downstream services.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"api-gateway\", \"core-router-1\", \"edge-router-2\"], \"reason\": \"High error rates indicate the issue starts with api-gateway, affecting downstream services.\"}"
+    }
+   ],
+   "seconds": 4.906
+  },
+  {
+   "id": "incident-05",
+   "root": null,
+   "type": null,
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "search-service",
+    "auth-service"
+   ],
+   "reason": "All three services show the highest throughput scores, indicating they are the most likely to be the root cause of the incident.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"api-gateway\", \"search-service\", \"auth-service\"], \"reason\": \"All three services show the highest throughput scores, indicating they are the most likely to be the root cause of the incident.\"}"
+    }
+   ],
+   "seconds": 5.315
+  },
+  {
+   "id": "incident-06",
+   "root": "api-gateway",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "core-router-1",
+    "edge-router-1"
+   ],
+   "reason": "High error rates indicate the issue starts with api-gateway, affecting core-router-1 and edge-router-1.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"api-gateway\", \"core-router-1\", \"edge-router-1\"], \"reason\": \"High error rates indicate the issue starts with api-gateway, affecting core-router-1 and edge-router-1.\"}"
+    }
+   ],
+   "seconds": 5.606
+  },
+  {
+   "id": "incident-07",
+   "root": "storage-node",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "redis-cache",
+    "postgres-db",
+    "billing-service"
+   ],
+   "reason": "High error rates in redis-cache, postgres-db and billing-service indicate a root cause there.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"redis-cache\", \"postgres-db\", \"billing-service\"], \"reason\": \"High error rates in redis-cache, postgres-db and billing-service indicate a root cause there.\"}"
+    }
+   ],
+   "seconds": 4.663
+  },
+  {
+   "id": "incident-08",
+   "root": "core-router-1",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "edge-router-2",
+    "edge-router-1",
+    "core-router-1"
+   ],
+   "reason": "High error rates indicate a fault starting from edge-router-2 and edge-router-1.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"edge-router-2\", \"edge-router-1\", \"core-router-1\"], \"reason\": \"High error rates indicate a fault starting from edge-router-2 and edge-router-1.\"}"
+    }
+   ],
+   "seconds": 5.243
+  },
+  {
+   "id": "incident-09",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [],
+   "reason": "All services show a sudden increase in throughput scores, indicating a traffic surge rather than a fault.",
+   "steps": [
+    {
+     "reply": "{\"fault\": false, \"ranking\": [], \"reason\": \"All services show a sudden increase in throughput scores, indicating a traffic surge rather than a fault.\"}"
+    }
+   ],
+   "seconds": 3.712
+  },
+  {
+   "id": "incident-10",
+   "root": "api-gateway",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "core-router-1",
+    "edge-router-2"
+   ],
+   "reason": "High latency and error rate spikes indicate the issue starts with api-gateway and propagates to dependent services.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"api-gateway\", \"core-router-1\", \"edge-router-2\"], \"reason\": \"High latency and error rate spikes indicate the issue starts with api-gateway and propagates to dependent services.\"}"
+    }
+   ],
+   "seconds": 5.427
+  },
+  {
+   "id": "incident-11",
+   "root": "edge-router-1",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "edge-router-1",
+    "api-gateway",
+    "auth-service"
+   ],
+   "reason": "High error rate on edge-router-1 and api-gateway with significant spikes",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"edge-router-1\", \"api-gateway\", \"auth-service\"], \"reason\": \"High error rate on edge-router-1 and api-gateway with significant spikes\"}"
+    }
+   ],
+   "seconds": 4.741
+  },
+  {
+   "id": "incident-12",
+   "root": "postgres-db",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "postgres-db",
+    "billing-service",
+    "search-service"
+   ],
+   "reason": "postgres-db shows an extremely high error rate spike immediately after the incident start time.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"postgres-db\", \"billing-service\", \"search-service\"], \"reason\": \"postgres-db shows an extremely high error rate spike immediately after the incident start time.\"}"
+    }
+   ],
+   "seconds": 4.437
+  },
+  {
+   "id": "incident-13",
+   "root": null,
+   "type": null,
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "auth-service",
+    "billing-service"
+   ],
+   "reason": "High throughput scores indicate a significant increase in load, starting with api-gateway and followed by auth-service and billing-service.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"api-gateway\", \"auth-service\", \"billing-service\"], \"reason\": \"High throughput scores indicate a significant increase in load, starting with api-gateway and followed by auth-service and billing-service.\"}"
+    }
+   ],
+   "seconds": 5.323
+  },
+  {
+   "id": "incident-14",
+   "root": "edge-router-1",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "edge-router-1",
+    "api-gateway",
+    "auth-service"
+   ],
+   "reason": "High latency_p99 increase in edge-router-1 is the most unusual metric and indicates the root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"edge-router-1\", \"api-gateway\", \"auth-service\"], \"reason\": \"High latency_p99 increase in edge-router-1 is the most unusual metric and indicates the root cause.\"}"
+    }
+   ],
+   "seconds": 5.318
+  },
+  {
+   "id": "incident-15",
+   "root": "edge-router-2",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "edge-router-2",
+    "kafka-cluster",
+    "api-gateway"
+   ],
+   "reason": "High latency_p99 increase and throughput decrease indicate potential issue starting from edge-router-2.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"edge-router-2\", \"kafka-cluster\", \"api-gateway\"], \"reason\": \"High latency_p99 increase and throughput decrease indicate potential issue starting from edge-router-2.\"}"
+    }
+   ],
+   "seconds": 5.135
+  },
+  {
+   "id": "incident-16",
+   "root": "postgres-db",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "postgres-db",
+    "billing-service",
+    "search-service"
+   ],
+   "reason": "High latency and error rates in postgres-db, billing-service, and search-service indicate these are the most likely sources of the incident.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"postgres-db\", \"billing-service\", \"search-service\"], \"reason\": \"High latency and error rates in postgres-db, billing-service, and search-service indicate these are the most likely sources of the incident.\"}"
+    }
+   ],
+   "seconds": 5.31
+  },
+  {
+   "id": "incident-17",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [],
+   "reason": "All services show a sudden increase in throughput, indicating a traffic surge rather than a fault.",
+   "steps": [
+    {
+     "reply": "{\"fault\": false, \"ranking\": [], \"reason\": \"All services show a sudden increase in throughput, indicating a traffic surge rather than a fault.\"}"
+    }
+   ],
+   "seconds": 3.693
+  },
+  {
+   "id": "incident-18",
+   "root": "core-router-1",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "core-router-1",
+    "api-gateway",
+    "storage-node"
+   ],
+   "reason": "core-router-1 has the highest error rate score, indicating a severe issue starting right when the incident began.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"core-router-1\", \"api-gateway\", \"storage-node\"], \"reason\": \"core-router-1 has the highest error rate score, indicating a severe issue starting right when the incident began.\"}"
+    }
+   ],
+   "seconds": 5.465
+  },
+  {
+   "id": "incident-19",
+   "root": "search-service",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "api-gateway",
+    "core-router-1"
+   ],
+   "reason": "search-service has an extremely high error rate spike, indicating a potential root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"search-service\", \"api-gateway\", \"core-router-1\"], \"reason\": \"search-service has an extremely high error rate spike, indicating a potential root cause.\"}"
+    }
+   ],
+   "seconds": 4.821
+  },
+  {
+   "id": "incident-20",
+   "root": "edge-router-1",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "edge-router-1",
+    "api-gateway",
+    "search-service"
+   ],
+   "reason": "High latency and error rate increase indicate the issue starts here.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"edge-router-1\", \"api-gateway\", \"search-service\"], \"reason\": \"High latency and error rate increase indicate the issue starts here.\"}"
+    }
+   ],
+   "seconds": 4.371
+  },
+  {
+   "id": "incident-21",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [],
+   "reason": "All services show a sudden increase in throughput, indicating a traffic surge rather than individual faults.",
+   "steps": [
+    {
+     "reply": "{\"fault\": false, \"ranking\": [], \"reason\": \"All services show a sudden increase in throughput, indicating a traffic surge rather than individual faults.\"}"
+    }
+   ],
+   "seconds": 3.602
+  },
+  {
+   "id": "incident-22",
+   "root": "billing-service",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "core-router-1",
+    "edge-router-1"
+   ],
+   "reason": "High error rates indicate the issue starts with api-gateway, followed by core-router-1 and edge-router-1.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"api-gateway\", \"core-router-1\", \"edge-router-1\"], \"reason\": \"High error rates indicate the issue starts with api-gateway, followed by core-router-1 and edge-router-1.\"}"
+    }
+   ],
+   "seconds": 5.726
+  },
+  {
+   "id": "incident-23",
+   "root": "search-service",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "api-gateway",
+    "core-router-1"
+   ],
+   "reason": "search-service and api-gateway show significant increases in latency and error rate, indicating a potential root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"search-service\", \"api-gateway\", \"core-router-1\"], \"reason\": \"search-service and api-gateway show significant increases in latency and error rate, indicating a potential root cause.\"}"
+    }
+   ],
+   "seconds": 5.236
+  },
+  {
+   "id": "incident-24",
+   "root": "redis-cache",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "redis-cache",
+    "auth-service",
+    "api-gateway"
+   ],
+   "reason": "redis-cache has the most unusual error_rate metric",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"redis-cache\", \"auth-service\", \"api-gateway\"], \"reason\": \"redis-cache has the most unusual error_rate metric\"}"
+    }
+   ],
+   "seconds": 3.87
+  },
+  {
+   "id": "incident-25",
+   "root": null,
+   "type": null,
+   "fault": true,
+   "ranking": [
+    "redis-cache",
+    "edge-router-2",
+    "postgres-db"
+   ],
+   "reason": "High throughput scores indicate significant load increase starting at the same time across multiple critical services.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"redis-cache\", \"edge-router-2\", \"postgres-db\"], \"reason\": \"High throughput scores indicate significant load increase starting at the same time across multiple critical services.\"}"
+    }
+   ],
+   "seconds": 4.76
+  },
+  {
+   "id": "incident-26",
+   "root": "edge-router-1",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "edge-router-1",
+    "postgres-db",
+    "auth-service"
+   ],
+   "reason": "edge-router-1 has an extremely high error rate, indicating a potential fault, while postgres-db and auth-service show elevated but less severe issues.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"edge-router-1\", \"postgres-db\", \"auth-service\"], \"reason\": \"edge-router-1 has an extremely high error rate, indicating a potential fault, while postgres-db and auth-service show elevated but less severe issues.\"}"
+    }
+   ],
+   "seconds": 5.927
+  },
+  {
+   "id": "incident-27",
+   "root": "auth-service",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "auth-service",
+    "core-router-1"
+   ],
+   "reason": "High error rates and latency spikes indicate a root cause in the API gateway and its immediate dependencies.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"api-gateway\", \"auth-service\", \"core-router-1\"], \"reason\": \"High error rates and latency spikes indicate a root cause in the API gateway and its immediate dependencies.\"}"
+    }
+   ],
+   "seconds": 5.045
+  },
+  {
+   "id": "incident-28",
+   "root": "search-service",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "core-router-1",
+    "kafka-cluster"
+   ],
+   "reason": "api-gateway and core-router-1 have the highest positive score indicating an increase in error rate, suggesting they are the root causes.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"api-gateway\", \"core-router-1\", \"kafka-cluster\"], \"reason\": \"api-gateway and core-router-1 have the highest positive score indicating an increase in error rate, suggesting they are the root causes.\"}"
+    }
+   ],
+   "seconds": 6.041
+  },
+  {
+   "id": "incident-29",
+   "root": null,
+   "type": null,
+   "fault": true,
+   "ranking": [
+    "storage-node",
+    "auth-service",
+    "kafka-cluster"
+   ],
+   "reason": "All three services show the highest score indicating a significant increase in throughput starting at the same time.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"storage-node\", \"auth-service\", \"kafka-cluster\"], \"reason\": \"All three services show the highest score indicating a significant increase in throughput starting at the same time.\"}"
+    }
+   ],
+   "seconds": 4.985
+  },
+  {
+   "id": "incident-30",
+   "root": "postgres-db",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "postgres-db",
+    "billing-service"
+   ],
+   "reason": "High error rates and latency in search-service, postgres-db, and billing-service indicate these are the most likely root causes.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"search-service\", \"postgres-db\", \"billing-service\"], \"reason\": \"High error rates and latency in search-service, postgres-db, and billing-service indicate these are the most likely root causes.\"}"
+    }
+   ],
+   "seconds": 5.299
+  },
+  {
+   "id": "incident-31",
+   "root": "storage-node",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "storage-node",
+    "postgres-db",
+    "redis-cache"
+   ],
+   "reason": "storage-node has the highest error rate score, indicating a severe issue starting right when the incident began.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"storage-node\", \"postgres-db\", \"redis-cache\"], \"reason\": \"storage-node has the highest error rate score, indicating a severe issue starting right when the incident began.\"}"
+    }
+   ],
+   "seconds": 4.868
+  },
+  {
+   "id": "incident-32",
+   "root": "edge-router-1",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "edge-router-1",
+    "search-service",
+    "core-router-1"
+   ],
+   "reason": "High error rate on edge-router-1 and search-service indicates a potential root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"edge-router-1\", \"search-service\", \"core-router-1\"], \"reason\": \"High error rate on edge-router-1 and search-service indicates a potential root cause.\"}"
+    }
+   ],
+   "seconds": 4.964
+  },
+  {
+   "id": "incident-33",
+   "root": null,
+   "type": null,
+   "fault": true,
+   "ranking": [
+    "edge-router-2",
+    "redis-cache",
+    "billing-service"
+   ],
+   "reason": "High throughput scores indicate significant load increase starting at the same time across multiple critical services.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"edge-router-2\", \"redis-cache\", \"billing-service\"], \"reason\": \"High throughput scores indicate significant load increase starting at the same time across multiple critical services.\"}"
+    }
+   ],
+   "seconds": 4.75
+  },
+  {
+   "id": "incident-34",
+   "root": "core-router-1",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "edge-router-1",
+    "edge-router-2",
+    "core-router-1"
+   ],
+   "reason": "High error rates and latency increase in edge-router-1 and edge-router-2, indicating a potential issue originating from there. Core-router-1 shows increased latency, suggesting it might be affected by the issue.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"edge-router-1\", \"edge-router-2\", \"core-router-1\"], \"reason\": \"High error rates and latency increase in edge-router-1 and edge-router-2, indicating a potential issue originating from there. Core-router-1 shows increased latency, suggesting it might be affected by the issue.\"}"
+    }
+   ],
+   "seconds": 7.559
+  },
+  {
+   "id": "incident-35",
+   "root": "api-gateway",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "core-router-1",
+    "edge-router-1",
+    "api-gateway"
+   ],
+   "reason": "core-router-1 and edge-router-1 have the highest error rates, indicating a fault, while api-gateway shows increased latency.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"core-router-1\", \"edge-router-1\", \"api-gateway\"], \"reason\": \"core-router-1 and edge-router-1 have the highest error rates, indicating a fault, while api-gateway shows increased latency.\"}"
+    }
+   ],
+   "seconds": 6.022
+  },
+  {
+   "id": "incident-36",
+   "root": "edge-router-1",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "edge-router-1",
+    "postgres-db",
+    "billing-service"
+   ],
+   "reason": "High latency increase in edge-router-1 and unusual CPU usage in postgres-db and billing-service",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"edge-router-1\", \"postgres-db\", \"billing-service\"], \"reason\": \"High latency increase in edge-router-1 and unusual CPU usage in postgres-db and billing-service\"}"
+    }
+   ],
+   "seconds": 4.863
+  },
+  {
+   "id": "incident-37",
+   "root": null,
+   "type": null,
+   "fault": true,
+   "ranking": [
+    "auth-service",
+    "billing-service",
+    "postgres-db"
+   ],
+   "reason": "Multiple services show significant throughput increases, with auth-service having the highest score.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"auth-service\", \"billing-service\", \"postgres-db\"], \"reason\": \"Multiple services show significant throughput increases, with auth-service having the highest score.\"}"
+    }
+   ],
+   "seconds": 4.378
+  },
+  {
+   "id": "incident-38",
+   "root": "api-gateway",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "core-router-1",
+    "edge-router-2"
+   ],
+   "reason": "High error rates in api-gateway, core-router-1, and edge-router-2 indicate the root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"api-gateway\", \"core-router-1\", \"edge-router-2\"], \"reason\": \"High error rates in api-gateway, core-router-1, and edge-router-2 indicate the root cause.\"}"
+    }
+   ],
+   "seconds": 5.608
+  },
+  {
+   "id": "incident-39",
+   "root": "auth-service",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "auth-service",
+    "api-gateway",
+    "core-router-1"
+   ],
+   "reason": "auth-service shows an extremely high error rate, indicating a potential root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"auth-service\", \"api-gateway\", \"core-router-1\"], \"reason\": \"auth-service shows an extremely high error rate, indicating a potential root cause.\"}"
+    }
+   ],
+   "seconds": 4.765
+  },
+  {
+   "id": "incident-40",
+   "root": "postgres-db",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "billing-service",
+    "search-service",
+    "api-gateway"
+   ],
+   "reason": "billing-service has the highest error rate score and first became unusual earliest.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"billing-service\", \"search-service\", \"api-gateway\"], \"reason\": \"billing-service has the highest error rate score and first became unusual earliest.\"}"
+    }
+   ],
+   "seconds": 4.467
+  },
+  {
+   "id": "incident-41",
+   "root": null,
+   "type": null,
+   "fault": true,
+   "ranking": [
+    "redis-cache",
+    "edge-router-2",
+    "api-gateway"
+   ],
+   "reason": "Throughput scores above +4 indicate significant increases in load starting at the same time across multiple critical services.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"redis-cache\", \"edge-router-2\", \"api-gateway\"], \"reason\": \"Throughput scores above +4 indicate significant increases in load starting at the same time across multiple critical services.\"}"
+    }
+   ],
+   "seconds": 5.259
+  },
+  {
+   "id": "incident-42",
+   "root": "search-service",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "core-router-1",
+    "edge-router-2"
+   ],
+   "reason": "High error rates and latency increase indicate a fault starting from api-gateway.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"api-gateway\", \"core-router-1\", \"edge-router-2\"], \"reason\": \"High error rates and latency increase indicate a fault starting from api-gateway.\"}"
+    }
+   ],
+   "seconds": 4.866
+  },
+  {
+   "id": "incident-43",
+   "root": "core-router-1",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "edge-router-2",
+    "core-router-1",
+    "edge-router-1"
+   ],
+   "reason": "High error rate and latency increase indicate a fault starting from edge-router-2 and core-router-1.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"edge-router-2\", \"core-router-1\", \"edge-router-1\"], \"reason\": \"High error rate and latency increase indicate a fault starting from edge-router-2 and core-router-1.\"}"
+    }
+   ],
+   "seconds": 5.553
+  },
+  {
+   "id": "incident-44",
+   "root": "search-service",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "api-gateway",
+    "core-router-1"
+   ],
+   "reason": "search-service has the highest error rate score, indicating a severe issue starting shortly after the incident.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"search-service\", \"api-gateway\", \"core-router-1\"], \"reason\": \"search-service has the highest error rate score, indicating a severe issue starting shortly after the incident.\"}"
+    }
+   ],
+   "seconds": 5.089
+  },
+  {
+   "id": "incident-45",
+   "root": null,
+   "type": null,
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "api-gateway",
+    "storage-node"
+   ],
+   "reason": "All three services show the highest score indicating a significant increase in throughput starting at the same time.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"search-service\", \"api-gateway\", \"storage-node\"], \"reason\": \"All three services show the highest score indicating a significant increase in throughput starting at the same time.\"}"
+    }
+   ],
+   "seconds": 4.875
+  },
+  {
+   "id": "incident-46",
+   "root": "edge-router-2",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "edge-router-2",
+    "redis-cache",
+    "core-router-1"
+   ],
+   "reason": "High error rate and latency increase indicate a root cause in edge-router-2, followed by redis-cache and core-router-1.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"edge-router-2\", \"redis-cache\", \"core-router-1\"], \"reason\": \"High error rate and latency increase indicate a root cause in edge-router-2, followed by redis-cache and core-router-1.\"}"
+    }
+   ],
+   "seconds": 5.832
+  },
+  {
+   "id": "incident-47",
+   "root": "storage-node",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "postgres-db",
+    "redis-cache",
+    "search-service"
+   ],
+   "reason": "postgres-db shows the highest error rate increase, indicating it is the root cause of the incident.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"postgres-db\", \"redis-cache\", \"search-service\"], \"reason\": \"postgres-db shows the highest error rate increase, indicating it is the root cause of the incident.\"}"
+    }
+   ],
+   "seconds": 3.815
+  },
+  {
+   "id": "incident-48",
+   "root": "search-service",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "core-router-1",
+    "edge-router-1"
+   ],
+   "reason": "High error rates indicate the issue starts with api-gateway, affecting core-router-1 and edge-router-1.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"api-gateway\", \"core-router-1\", \"edge-router-1\"], \"reason\": \"High error rates indicate the issue starts with api-gateway, affecting core-router-1 and edge-router-1.\"}"
+    }
+   ],
+   "seconds": 4.326
+  },
+  {
+   "id": "incident-49",
+   "root": null,
+   "type": null,
+   "fault": true,
+   "ranking": [
+    "auth-service",
+    "api-gateway",
+    "postgres-db"
+   ],
+   "reason": "High throughput scores indicate significant load increase starting at the same time across multiple critical services.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"auth-service\", \"api-gateway\", \"postgres-db\"], \"reason\": \"High throughput scores indicate significant load increase starting at the same time across multiple critical services.\"}"
+    }
+   ],
+   "seconds": 4.755
+  },
+  {
+   "id": "incident-50",
+   "root": "edge-router-1",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "edge-router-1",
+    "search-service",
+    "redis-cache"
+   ],
+   "reason": "edge-router-1 has the highest score for latency_p99, indicating a potential network issue which could affect other services.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"edge-router-1\", \"search-service\", \"redis-cache\"], \"reason\": \"edge-router-1 has the highest score for latency_p99, indicating a potential network issue which could affect other services.\"}"
+    }
+   ],
+   "seconds": 5.652
+  },
+  {
+   "id": "incident-52",
+   "root": "edge-router-1",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "edge-router-1",
+    "billing-service",
+    "storage-node"
+   ],
+   "reason": "High error rate on edge-router-1 and reduced throughput on billing-service and storage-node",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"edge-router-1\", \"billing-service\", \"storage-node\"], \"reason\": \"High error rate on edge-router-1 and reduced throughput on billing-service and storage-node\"}"
+    }
+   ],
+   "seconds": 4.871
+  },
+  {
+   "id": "incident-53",
+   "root": "edge-router-2",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "edge-router-2",
+    "postgres-db",
+    "core-router-1"
+   ],
+   "reason": "High error rate on edge-router-2 indicates the root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"edge-router-2\", \"postgres-db\", \"core-router-1\"], \"reason\": \"High error rate on edge-router-2 indicates the root cause.\"}"
+    }
+   ],
+   "seconds": 4.601
+  },
+  {
+   "id": "incident-54",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [],
+   "reason": "All services show a sudden increase in throughput, indicating a traffic surge rather than individual faults.",
+   "steps": [
+    {
+     "reply": "{\"fault\": false, \"ranking\": [], \"reason\": \"All services show a sudden increase in throughput, indicating a traffic surge rather than individual faults.\"}"
+    }
+   ],
+   "seconds": 3.623
+  },
+  {
+   "id": "incident-55",
+   "root": "billing-service",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "core-router-1",
+    "edge-router-1"
+   ],
+   "reason": "High error rates indicate the issue starts with api-gateway, followed by core-router-1 and edge-router-1.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"api-gateway\", \"core-router-1\", \"edge-router-1\"], \"reason\": \"High error rates indicate the issue starts with api-gateway, followed by core-router-1 and edge-router-1.\"}"
+    }
+   ],
+   "seconds": 5.732
+  },
+  {
+   "id": "incident-56",
+   "root": "postgres-db",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "billing-service",
+    "core-router-1"
+   ],
+   "reason": "High error rates with significant scores indicate the issue likely starts here.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"search-service\", \"billing-service\", \"core-router-1\"], \"reason\": \"High error rates with significant scores indicate the issue likely starts here.\"}"
+    }
+   ],
+   "seconds": 4.387
+  },
+  {
+   "id": "incident-57",
+   "root": "kafka-cluster",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "search-service",
+    "auth-service"
+   ],
+   "reason": "High error rates and latency increase starting at the same time as the incident.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"api-gateway\", \"search-service\", \"auth-service\"], \"reason\": \"High error rates and latency increase starting at the same time as the incident.\"}"
+    }
+   ],
+   "seconds": 4.47
+  },
+  {
+   "id": "incident-58",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [],
+   "reason": "All services show a sudden increase in throughput, indicating a traffic surge rather than individual faults.",
+   "steps": [
+    {
+     "reply": "{\"fault\": false, \"ranking\": [], \"reason\": \"All services show a sudden increase in throughput, indicating a traffic surge rather than individual faults.\"}"
+    }
+   ],
+   "seconds": 3.605
+  },
+  {
+   "id": "incident-59",
+   "root": "postgres-db",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "postgres-db",
+    "search-service",
+    "billing-service"
+   ],
+   "reason": "postgres-db has the highest error rate score, indicating a severe issue starting immediately.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"postgres-db\", \"search-service\", \"billing-service\"], \"reason\": \"postgres-db has the highest error rate score, indicating a severe issue starting immediately.\"}"
+    }
+   ],
+   "seconds": 4.508
+  },
+  {
+   "id": "incident-60",
+   "root": "kafka-cluster",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "kafka-cluster",
+    "search-service",
+    "api-gateway"
+   ],
+   "reason": "kafka-cluster has the highest error rate score, indicating a severe issue starting right when the incident began.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"kafka-cluster\", \"search-service\", \"api-gateway\"], \"reason\": \"kafka-cluster has the highest error rate score, indicating a severe issue starting right when the incident began.\"}"
+    }
+   ],
+   "seconds": 5.18
+  },
+  {
+   "id": "incident-61",
+   "root": "api-gateway",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "core-router-1",
+    "edge-router-2",
+    "edge-router-1"
+   ],
+   "reason": "core-router-1 has the highest error rate score, indicating a severe issue starting immediately.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"core-router-1\", \"edge-router-2\", \"edge-router-1\"], \"reason\": \"core-router-1 has the highest error rate score, indicating a severe issue starting immediately.\"}"
+    }
+   ],
+   "seconds": 5.269
+  },
+  {
+   "id": "incident-62",
+   "root": null,
+   "type": null,
+   "fault": true,
+   "ranking": [
+    "redis-cache",
+    "billing-service",
+    "auth-service"
+   ],
+   "reason": "High throughput scores indicate significant load increase starting at the same time across multiple critical services.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"redis-cache\", \"billing-service\", \"auth-service\"], \"reason\": \"High throughput scores indicate significant load increase starting at the same time across multiple critical services.\"}"
+    }
+   ],
+   "seconds": 4.588
+  },
+  {
+   "id": "incident-63",
+   "root": "kafka-cluster",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "auth-service",
+    "api-gateway"
+   ],
+   "reason": "search-service has the highest error rate anomaly score.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"search-service\", \"auth-service\", \"api-gateway\"], \"reason\": \"search-service has the highest error rate anomaly score.\"}"
+    }
+   ],
+   "seconds": 4.012
+  },
+  {
+   "id": "incident-64",
+   "root": "search-service",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "api-gateway",
+    "core-router-1"
+   ],
+   "reason": "search-service and api-gateway show the most significant increase in latency and error rate, indicating a potential root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"search-service\", \"api-gateway\", \"core-router-1\"], \"reason\": \"search-service and api-gateway show the most significant increase in latency and error rate, indicating a potential root cause.\"}"
+    }
+   ],
+   "seconds": 5.458
+  },
+  {
+   "id": "incident-65",
+   "root": "storage-node",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "storage-node",
+    "redis-cache",
+    "postgres-db"
+   ],
+   "reason": "storage-node has the highest error rate score, indicating a severe issue starting shortly after the incident.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"storage-node\", \"redis-cache\", \"postgres-db\"], \"reason\": \"storage-node has the highest error rate score, indicating a severe issue starting shortly after the incident.\"}"
+    }
+   ],
+   "seconds": 4.882
+  },
+  {
+   "id": "incident-66",
+   "root": null,
+   "type": null,
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "api-gateway",
+    "auth-service"
+   ],
+   "reason": "All three services show the highest throughput scores, indicating a potential root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"search-service\", \"api-gateway\", \"auth-service\"], \"reason\": \"All three services show the highest throughput scores, indicating a potential root cause.\"}"
+    }
+   ],
+   "seconds": 4.584
+  },
+  {
+   "id": "incident-67",
+   "root": "search-service",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "core-router-1",
+    "edge-router-1"
+   ],
+   "reason": "search-service shows an extremely high error rate spike immediately, indicating the root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"search-service\", \"core-router-1\", \"edge-router-1\"], \"reason\": \"search-service shows an extremely high error rate spike immediately, indicating the root cause.\"}"
+    }
+   ],
+   "seconds": 4.969
+  },
+  {
+   "id": "incident-68",
+   "root": "auth-service",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "auth-service",
+    "core-router-1"
+   ],
+   "reason": "High error rates and latency spikes indicate a fault starting from api-gateway and affecting auth-service and core-router-1.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"api-gateway\", \"auth-service\", \"core-router-1\"], \"reason\": \"High error rates and latency spikes indicate a fault starting from api-gateway and affecting auth-service and core-router-1.\"}"
+    }
+   ],
+   "seconds": 5.557
+  },
+  {
+   "id": "incident-69",
+   "root": "edge-router-2",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "edge-router-2",
+    "billing-service",
+    "search-service"
+   ],
+   "reason": "High latency_p99 increase and low CPU decrease indicate potential root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"edge-router-2\", \"billing-service\", \"search-service\"], \"reason\": \"High latency_p99 increase and low CPU decrease indicate potential root cause.\"}"
+    }
+   ],
+   "seconds": 4.583
+  },
+  {
+   "id": "incident-70",
+   "root": null,
+   "type": null,
+   "fault": true,
+   "ranking": [
+    "redis-cache",
+    "billing-service",
+    "postgres-db"
+   ],
+   "reason": "Throughput scores above +10 indicate significant deviations from normal, starting almost simultaneously across multiple critical services.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"redis-cache\", \"billing-service\", \"postgres-db\"], \"reason\": \"Throughput scores above +10 indicate significant deviations from normal, starting almost simultaneously across multiple critical services.\"}"
+    }
+   ],
+   "seconds": 4.99
+  },
+  {
+   "id": "incident-71",
+   "root": "edge-router-1",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "edge-router-1",
+    "postgres-db",
+    "kafka-cluster"
+   ],
+   "reason": "Edge-router-1 has the highest score and its latency increased significantly, indicating a potential root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"edge-router-1\", \"postgres-db\", \"kafka-cluster\"], \"reason\": \"Edge-router-1 has the highest score and its latency increased significantly, indicating a potential root cause.\"}"
+    }
+   ],
+   "seconds": 5.157
+  },
+  {
+   "id": "incident-72",
+   "root": "kafka-cluster",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "kafka-cluster",
+    "auth-service",
+    "search-service"
+   ],
+   "reason": "kafka-cluster had the highest error rate increase and first became unusual shortly after the incident started",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"kafka-cluster\", \"auth-service\", \"search-service\"], \"reason\": \"kafka-cluster had the highest error rate increase and first became unusual shortly after the incident started\"}"
+    }
+   ],
+   "seconds": 4.778
+  },
+  {
+   "id": "incident-73",
+   "root": "redis-cache",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "redis-cache",
+    "core-router-1",
+    "edge-router-2"
+   ],
+   "reason": "redis-cache shows an extremely high error rate starting immediately, indicating a root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"redis-cache\", \"core-router-1\", \"edge-router-2\"], \"reason\": \"redis-cache shows an extremely high error rate starting immediately, indicating a root cause.\"}"
+    }
+   ],
+   "seconds": 4.877
+  },
+  {
+   "id": "incident-74",
+   "root": null,
+   "type": null,
+   "fault": true,
+   "ranking": [
+    "storage-node",
+    "search-service",
+    "edge-router-1"
+   ],
+   "reason": "All three services show the highest score indicating a significant increase in throughput, which is the root cause of the incident.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"storage-node\", \"search-service\", \"edge-router-1\"], \"reason\": \"All three services show the highest score indicating a significant increase in throughput, which is the root cause of the incident.\"}"
+    }
+   ],
+   "seconds": 5.379
+  },
+  {
+   "id": "incident-75",
+   "root": "search-service",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "search-service",
+    "core-router-1"
+   ],
+   "reason": "High error rates and latency spikes indicate a root cause in api-gateway, search-service, and core-router-1.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"api-gateway\", \"search-service\", \"core-router-1\"], \"reason\": \"High error rates and latency spikes indicate a root cause in api-gateway, search-service, and core-router-1.\"}"
+    }
+   ],
+   "seconds": 5.58
+  },
+  {
+   "id": "incident-76",
+   "root": "storage-node",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "redis-cache",
+    "postgres-db",
+    "billing-service"
+   ],
+   "reason": "High error rates in redis-cache, postgres-db and billing-service indicate a root cause there.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"redis-cache\", \"postgres-db\", \"billing-service\"], \"reason\": \"High error rates in redis-cache, postgres-db and billing-service indicate a root cause there.\"}"
+    }
+   ],
+   "seconds": 4.66
+  },
+  {
+   "id": "incident-77",
+   "root": "postgres-db",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "billing-service",
+    "postgres-db",
+    "search-service"
+   ],
+   "reason": "High error rates and latency spikes indicate a root cause in billing-service, postgres-db, and search-service.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"billing-service\", \"postgres-db\", \"search-service\"], \"reason\": \"High error rates and latency spikes indicate a root cause in billing-service, postgres-db, and search-service.\"}"
+    }
+   ],
+   "seconds": 4.955
+  },
+  {
+   "id": "incident-78",
+   "root": null,
+   "type": null,
+   "fault": true,
+   "ranking": [
+    "auth-service",
+    "billing-service",
+    "postgres-db"
+   ],
+   "reason": "High throughput scores indicate significant load increase starting at the same time across multiple critical services.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"auth-service\", \"billing-service\", \"postgres-db\"], \"reason\": \"High throughput scores indicate significant load increase starting at the same time across multiple critical services.\"}"
+    }
+   ],
+   "seconds": 4.436
+  },
+  {
+   "id": "incident-79",
+   "root": "search-service",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "api-gateway",
+    "core-router-1"
+   ],
+   "reason": "search-service has the highest error rate score, indicating a severe issue starting immediately.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"search-service\", \"api-gateway\", \"core-router-1\"], \"reason\": \"search-service has the highest error rate score, indicating a severe issue starting immediately.\"}"
+    }
+   ],
+   "seconds": 3.761
+  },
+  {
+   "id": "incident-80",
+   "root": "edge-router-2",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "edge-router-2",
+    "api-gateway",
+    "postgres-db"
+   ],
+   "reason": "High error rate on edge-router-2 and throughput increase on api-gateway and postgres-db indicate a potential fault.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"edge-router-2\", \"api-gateway\", \"postgres-db\"], \"reason\": \"High error rate on edge-router-2 and throughput increase on api-gateway and postgres-db indicate a potential fault.\"}"
+    }
+   ],
+   "seconds": 5.555
+  }
+ ]
+}
