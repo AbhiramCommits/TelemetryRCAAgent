@@ -84,7 +84,7 @@ class Detector:
 
 def score_incidents(incidents: list[Incident], faults: list[dict], grace_s: int = 300) -> dict:
     """An incident is right if it starts during a fault; every fault should have one."""
-    delays, wrong, found = {}, 0, {}
+    delays, wrong, found = {}, [], {}
     for number, incident in enumerate(incidents):
         match = [
             f
@@ -92,12 +92,12 @@ def score_incidents(incidents: list[Incident], faults: list[dict], grace_s: int 
             if incident.detected > f["start"] and incident.start < f["end"] + grace_s
         ]
         if not match:
-            wrong += 1
+            wrong.append(number)
         for fault in match:
             if fault["id"] not in found:
                 found[fault["id"]] = number
                 delays[fault["id"]] = max(incident.detected - fault["start"], 0)
-    right = len(incidents) - wrong
+    right = len(incidents) - len(wrong)
     precision = right / len(incidents) if incidents else 0.0
     recall = len(found) / len(faults)
     both = precision + recall
@@ -106,7 +106,7 @@ def score_incidents(incidents: list[Incident], faults: list[dict], grace_s: int 
         by_type.setdefault(fault["type"], []).append(int(fault["id"] in found))
     return {
         "incidents": len(incidents),
-        "false_incidents": wrong,
+        "false_incidents": len(wrong),
         "precision": precision,
         "recall": recall,
         "f1": 2 * precision * recall / both if both else 0.0,
@@ -114,4 +114,5 @@ def score_incidents(incidents: list[Incident], faults: list[dict], grace_s: int 
         "p90_delay_s": float(np.percentile(list(delays.values()), 90)) if delays else None,
         "found_by_type": {k: f"{sum(v)}/{len(v)}" for k, v in sorted(by_type.items())},
         "matches": found,
+        "unmatched": wrong,
     }

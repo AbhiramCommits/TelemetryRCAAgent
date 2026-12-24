@@ -31,7 +31,14 @@ def test_scores_count_missed_faults_and_false_incidents():
     result = score_incidents(incidents, faults)
     assert (result["precision"], result["recall"]) == (0.5, 0.5)
     assert result["median_delay_s"] == 140
-    assert result["matches"] == {"x": 0}
+    assert result["matches"] == {"x": 0} and result["unmatched"] == [1]
+
+
+def test_a_second_alert_for_a_fault_is_not_a_false_incident():
+    fault = {"id": "x", "type": "cpu", "start": 100, "end": 2000}
+    incidents = [Incident(120, 240, 300, ["a"]), Incident(1200, 1320, 1400, ["a"])]
+    result = score_incidents(incidents, [fault])
+    assert result["matches"] == {"x": 0} and result["unmatched"] == []
 
 
 def test_baseline_knows_the_time_of_day():

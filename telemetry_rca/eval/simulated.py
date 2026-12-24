@@ -62,7 +62,7 @@ def main() -> None:
         over = detector.over(ts, values, mode)
         incidents[mode] = find_incidents(over[clean:], ts[clean:], entities)
         detection[mode] = score_incidents(incidents[mode], labels["faults"])
-        shown = {k: v for k, v in detection[mode].items() if k != "matches"}
+        shown = {k: v for k, v in detection[mode].items() if k not in ("matches", "unmatched")}
         print(mode, json.dumps(shown), flush=True)
     save(args.out / "detection.json", detection)
 
@@ -72,6 +72,8 @@ def main() -> None:
     cases = []
     for number, incident in enumerate(incidents["baseline"]):
         fault = of_incident.get(number)
+        if not fault and number not in detection["baseline"]["unmatched"]:
+            continue  # a second alert for a fault that already has an incident
         now = incident.detected + AFTER_S
         start = incident.start
         scene = Scene(store, build_topology(), FEATURES, start - 3600, start, now, WINDOW_S)
