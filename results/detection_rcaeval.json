@@ -1,0 +1,25 @@
+{
+ "cases": 90,
+ "score_limit": {
+  "4.0": {
+   "faults_with_an_unusual_service": 90,
+   "quiet_periods_with_one": 47
+  },
+  "6.0": {
+   "faults_with_an_unusual_service": 90,
+   "quiet_periods_with_one": 28
+  },
+  "8.0": {
+   "faults_with_an_unusual_service": 90,
+   "quiet_periods_with_one": 18
+  },
+  "12.0": {
+   "faults_with_an_unusual_service": 90,
+   "quiet_periods_with_one": 15
+  },
+  "20.0": {
+   "faults_with_an_unusual_service": 90,
+   "quiet_periods_with_one": 10
+  }
+ }
+}

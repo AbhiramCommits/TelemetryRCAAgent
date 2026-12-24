@@ -1,44 +1,27 @@
--- CQL Schema for Cassandra Store
-
 CREATE KEYSPACE IF NOT EXISTS telemetry
 WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};
 
-USE telemetry;
-
-CREATE TABLE IF NOT EXISTS metrics_by_entity (
+CREATE TABLE IF NOT EXISTS telemetry.windows_by_entity (
     entity text,
-    day text,
-    ts bigint,
-    metric text,
-    value double,
-    PRIMARY KEY ((entity, day), ts, metric)
-) WITH CLUSTERING ORDER BY (ts DESC, metric ASC);
-
-CREATE TABLE IF NOT EXISTS windows_by_entity (
-    entity text,
-    day text,
+    day int,
     ts_start bigint,
-    features text,
+    features map<text, double>,
     PRIMARY KEY ((entity, day), ts_start)
-) WITH CLUSTERING ORDER BY (ts_start DESC);
+);
 
-CREATE TABLE IF NOT EXISTS incidents_by_entity (
+CREATE TABLE IF NOT EXISTS telemetry.logs_by_entity (
     entity text,
-    ts bigint,
-    id text,
-    score float,
-    hypothesis text,
-    evidence text,
-    latency_ms float,
-    PRIMARY KEY (entity, ts)
-) WITH CLUSTERING ORDER BY (ts DESC);
+    day int,
+    ts_start bigint,
+    template_id int,
+    level text,
+    message text,
+    count int,
+    PRIMARY KEY ((entity, day), ts_start, template_id)
+);
 
-CREATE TABLE IF NOT EXISTS incidents_by_id (
+CREATE TABLE IF NOT EXISTS telemetry.incidents (
     id text PRIMARY KEY,
-    entity text,
     ts bigint,
-    score float,
-    hypothesis text,
-    evidence text,
-    latency_ms float
+    report text
 );

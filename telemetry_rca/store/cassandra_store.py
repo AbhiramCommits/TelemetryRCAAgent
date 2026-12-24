@@ -1,129 +1,86 @@
-"""Cassandra store implementing TelemetryStore interface with wide-row reads."""
+"""Store in Cassandra: one partition per service and day, rows in time order inside it."""
+
+from __future__ import annotations
 
 import json
-from typing import Dict, List
+from pathlib import Path
 
 from cassandra.cluster import Cluster
+from cassandra.concurrent import execute_concurrent_with_args
 
-from telemetry_rca.schema import Incident, Window
-from telemetry_rca.store.base import TelemetryStore
+from telemetry_rca.config import settings
+from telemetry_rca.store.base import LogCount, TelemetryStore, Window
+
+DAY_S = 86_400
+
+
+def create_schema(session) -> None:
+    text = Path(__file__).with_name("schema.cql").read_text()
+    for statement in text.split(";"):
+        if statement.strip():
+            session.execute(statement)
 
 
 class CassandraStore(TelemetryStore):
-    def __init__(self, hosts: list[str] = ["127.0.0.1"], keyspace: str = "telemetry") -> None:
-        self.cluster = Cluster(hosts)
+    def __init__(self) -> None:
+        self.cluster = Cluster([settings.cassandra_host], port=settings.cassandra_port)
         self.session = self.cluster.connect()
-        self.keyspace = keyspace
-        self._init_schema()
+        create_schema(self.session)
+        self.session.set_keyspace("telemetry")
+        prepare = self.session.prepare
+        self._put_window = prepare(
+            "INSERT INTO windows_by_entity (entity, day, ts_start, features) VALUES (?, ?, ?, ?)"
+        )
+        self._put_log = prepare(
+            "INSERT INTO logs_by_entity (entity, day, ts_start, template_id, level, message, count)"
+            " VALUES (?, ?, ?, ?, ?, ?, ?)"
+        )
+        where = "WHERE entity = ? AND day = ? AND ts_start >= ? AND ts_start < ?"
+        self._get_windows = prepare(f"SELECT ts_start, features FROM windows_by_entity {where}")
+        self._get_logs = prepare(
+            f"SELECT ts_start, template_id, level, message, count FROM logs_by_entity {where}"
+        )
 
-    def _init_schema(self) -> None:
-        self.session.execute(f"""
-            CREATE KEYSPACE IF NOT EXISTS {self.keyspace}
-            WITH replication = {{'class': 'SimpleStrategy', 'replication_factor': 1}}
-        """)
-        self.session.set_keyspace(self.keyspace)
-        self.session.execute("""
-            CREATE TABLE IF NOT EXISTS windows_by_entity (
-                entity text,
-                day text,
-                ts_start bigint,
-                features text,
-                PRIMARY KEY ((entity, day), ts_start)
-            ) WITH CLUSTERING ORDER BY (ts_start DESC)
-        """)
-        self.session.execute("""
-            CREATE TABLE IF NOT EXISTS incidents_by_entity (
-                entity text,
-                ts bigint,
-                id text,
-                score float,
-                hypothesis text,
-                evidence text,
-                latency_ms float,
-                PRIMARY KEY (entity, ts)
-            ) WITH CLUSTERING ORDER BY (ts DESC)
-        """)
-        self.session.execute("""
-            CREATE TABLE IF NOT EXISTS incidents_by_id (
-                id text PRIMARY KEY,
-                entity text,
-                ts bigint,
-                score float,
-                hypothesis text,
-                evidence text,
-                latency_ms float
-            )
-        """)
+    def close(self) -> None:
+        self.cluster.shutdown()
 
-    def _get_day(self, ts: int) -> str:
-        return str(ts // 86400)
+    def _write(self, statement, rows: list[tuple]) -> None:
+        execute_concurrent_with_args(self.session, statement, rows, concurrency=64)
 
-    def write_windows(self, windows: List[Window]) -> None:
-        query = self.session.prepare("""
-            INSERT INTO windows_by_entity (entity, day, ts_start, features)
-            VALUES (?, ?, ?, ?)
-        """)
-        for w in windows:
-            day = self._get_day(w.ts_start)
-            self.session.execute(query, (w.entity, day, w.ts_start, json.dumps(w.features)))
+    def _read(self, statement, entity: str, t0: int, t1: int) -> list:
+        # A range that crosses midnight is in more than one partition.
+        days = range(t0 // DAY_S, (t1 - 1) // DAY_S + 1)
+        futures = [self.session.execute_async(statement, (entity, day, t0, t1)) for day in days]
+        return [row for future in futures for row in future.result()]
 
-    def read_entity_range(self, entity: str, t0: int, t1: int) -> List[Window]:
-        day0 = self._get_day(t0)
-        day1 = self._get_day(t1)
-        days = set([day0, day1]) # simplified day span
+    def write_windows(self, windows: list[Window]) -> None:
+        rows = [(w.entity, w.ts // DAY_S, w.ts, w.features) for w in windows]
+        self._write(self._put_window, rows)
 
-        query = self.session.prepare("""
-            SELECT entity, ts_start, features FROM windows_by_entity
-            WHERE entity = ? AND day = ? AND ts_start >= ? AND ts_start <= ?
-        """)
+    def write_logs(self, logs: list[LogCount]) -> None:
+        rows = [
+            (e.entity, e.ts // DAY_S, e.ts, e.template_id, e.level, e.message, e.count)
+            for e in logs
+        ]
+        self._write(self._put_log, rows)
 
-        result = []
-        for day in days:
-            rows = self.session.execute(query, (entity, day, t0, t1))
-            for r in rows:
-                result.append(Window(
-                    entity=r.entity,
-                    ts_start=r.ts_start,
-                    features=json.loads(r.features)
-                ))
-        result.sort(key=lambda x: x.ts_start)
-        return result
+    def read_windows(self, entity: str, t0: int, t1: int) -> list[Window]:
+        rows = self._read(self._get_windows, entity, t0, t1)
+        return [Window(entity, r.ts_start, dict(r.features)) for r in rows]
 
-    def write_incident(self, incident: Incident) -> None:
-        q1 = self.session.prepare("""
-            INSERT INTO incidents_by_entity (entity, ts, id, score, hypothesis, evidence, latency_ms)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-        """)
-        q2 = self.session.prepare("""
-            INSERT INTO incidents_by_id (id, entity, ts, score, hypothesis, evidence, latency_ms)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-        """)
-        hyp_str = json.dumps(incident.hypothesis)
-        ev_str = json.dumps(incident.evidence)
-        self.session.execute(q1, (incident.entity, incident.ts, incident.id, incident.score, hyp_str, ev_str, incident.latency_ms))
-        self.session.execute(q2, (incident.id, incident.entity, incident.ts, incident.score, hyp_str, ev_str, incident.latency_ms))
+    def read_logs(self, entity: str, t0: int, t1: int) -> list[LogCount]:
+        rows = self._read(self._get_logs, entity, t0, t1)
+        return [LogCount(entity, *row) for row in rows]
 
-    def read_incidents(self, entity: str, limit: int = 10) -> List[Incident]:
-        query = self.session.prepare("""
-            SELECT id, entity, ts, score, hypothesis, evidence, latency_ms FROM incidents_by_entity
-            WHERE entity = ? LIMIT ?
-        """)
-        rows = self.session.execute(query, (entity, limit))
-        result = []
-        for r in rows:
-            result.append(Incident(
-                id=r.id,
-                entity=r.entity,
-                ts=r.ts,
-                score=r.score,
-                hypothesis=json.loads(r.hypothesis),
-                evidence=json.loads(r.evidence),
-                latency_ms=r.latency_ms
-            ))
-        return result
+    def write_incident(self, incident_id: str, ts: int, report: dict) -> None:
+        query = "INSERT INTO incidents (id, ts, report) VALUES (%s, %s, %s)"
+        self.session.execute(query, (incident_id, ts, json.dumps(report)))
 
-    def read_neighbors_range(self, entities: List[str], t0: int, t1: int) -> Dict[str, List[Window]]:
-        res = {}
-        for ent in entities:
-            res[ent] = self.read_entity_range(ent, t0, t1)
-        return res
+    def read_incident(self, incident_id: str) -> dict | None:
+        query = "SELECT report FROM incidents WHERE id = %s"
+        row = self.session.execute(query, (incident_id,)).one()
+        return json.loads(row.report) if row else None
+
+
+if __name__ == "__main__":  # create the tables that Spark writes to
+    CassandraStore().close()

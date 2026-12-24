@@ -1,12 +1,10 @@
 data/
 .venv/
 __pycache__/
-*.db
-results/
-models/
+*.egg-info/
 .pytest_cache/
 .ruff_cache/
-*.pyc
-*.parquet
-*.json
+*.db
+models/
 .DS_Store
+.coverage

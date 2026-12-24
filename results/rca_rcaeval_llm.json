@@ -1,0 +1,1660 @@
+{
+ "agent": "llm",
+ "scores": {
+  "faults": 90,
+  "top1": {
+   "rate": 0.8666666666666667,
+   "low": 0.7888888888888889,
+   "high": 0.9333333333333333
+  },
+  "top3": {
+   "rate": 0.9444444444444444,
+   "low": 0.8888888888888888,
+   "high": 0.9888888888888889
+  },
+  "top1_by_type": {
+   "cpu": "14/15",
+   "delay": "12/15",
+   "disk": "13/15",
+   "loss": "9/15",
+   "mem": "15/15",
+   "socket": "15/15"
+  },
+  "unanswered": 0
+ },
+ "seconds_per_case": {
+  "median": 3.0815,
+  "p95": 3.74615
+ },
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "usage": {
+  "calls": 90,
+  "prompt_tokens": 91263,
+  "completion_tokens": 3987,
+  "seconds": 270.6860468611121
+ },
+ "mean_tool_calls": 0.0,
+ "unusable_replies": 0,
+ "cases": [
+  {
+   "id": "carts_cpu/1",
+   "root": "carts",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "front-end"
+   ],
+   "reason": "High CPU usage and latency increase in carts, orders, and front-end services indicate the root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts\", \"orders\", \"front-end\"], \"reason\": \"High CPU usage and latency increase in carts, orders, and front-end services indicate the root cause.\"}"
+    }
+   ],
+   "seconds": 1.58
+  },
+  {
+   "id": "carts_cpu/2",
+   "root": "carts",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders-db",
+    "orders"
+   ],
+   "reason": "High CPU usage in carts and socket issues in orders-db indicate a root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts\", \"orders-db\", \"orders\"], \"reason\": \"High CPU usage in carts and socket issues in orders-db indicate a root cause.\"}"
+    }
+   ],
+   "seconds": 1.411
+  },
+  {
+   "id": "carts_cpu/3",
+   "root": "carts",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "front-end"
+   ],
+   "reason": "High CPU usage in carts and latency increase in orders and front-end indicate potential root causes.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts\", \"orders\", \"front-end\"], \"reason\": \"High CPU usage in carts and latency increase in orders and front-end indicate potential root causes.\"}"
+    }
+   ],
+   "seconds": 1.473
+  },
+  {
+   "id": "carts_delay/1",
+   "root": "carts",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "front-end",
+    "orders"
+   ],
+   "reason": "High latency in carts and front-end services with significant score increases",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts\", \"front-end\", \"orders\"], \"reason\": \"High latency in carts and front-end services with significant score increases\"}"
+    }
+   ],
+   "seconds": 1.29
+  },
+  {
+   "id": "carts_delay/2",
+   "root": "carts",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "front-end",
+    "orders"
+   ],
+   "reason": "High latency metrics indicate the issue starts with carts, followed by front-end and orders.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts\", \"front-end\", \"orders\"], \"reason\": \"High latency metrics indicate the issue starts with carts, followed by front-end and orders.\"}"
+    }
+   ],
+   "seconds": 1.443
+  },
+  {
+   "id": "carts_delay/3",
+   "root": "carts",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "front-end"
+   ],
+   "reason": "High latency metrics indicate the issue starts in carts and orders, affecting front-end later.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts\", \"orders\", \"front-end\"], \"reason\": \"High latency metrics indicate the issue starts in carts and orders, affecting front-end later.\"}"
+    }
+   ],
+   "seconds": 1.445
+  },
+  {
+   "id": "carts_disk/1",
+   "root": "carts",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "front-end",
+    "rabbitmq"
+   ],
+   "reason": "Carts service shows an extreme increase in CPU usage, while front-end and rabbitmq show latency and CPU increases respectively, indicating a potential root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts\", \"front-end\", \"rabbitmq\"], \"reason\": \"Carts service shows an extreme increase in CPU usage, while front-end and rabbitmq show latency and CPU increases respectively, indicating a potential root cause.\"}"
+    }
+   ],
+   "seconds": 1.88
+  },
+  {
+   "id": "carts_disk/2",
+   "root": "carts",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "shipping"
+   ],
+   "reason": "High CPU usage and latency spikes in carts, orders, and shipping services indicate the root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts\", \"orders\", \"shipping\"], \"reason\": \"High CPU usage and latency spikes in carts, orders, and shipping services indicate the root cause.\"}"
+    }
+   ],
+   "seconds": 1.565
+  },
+  {
+   "id": "carts_disk/3",
+   "root": "carts",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "catalogue"
+   ],
+   "reason": "High CPU usage and latency increase in carts, orders, and catalogue services",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts\", \"orders\", \"catalogue\"], \"reason\": \"High CPU usage and latency increase in carts, orders, and catalogue services\"}"
+    }
+   ],
+   "seconds": 2.918
+  },
+  {
+   "id": "carts_loss/1",
+   "root": "carts",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "front-end"
+   ],
+   "reason": "High latency-90 scores indicate the carts, orders, and front-end services are the most affected by the incident.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts\", \"orders\", \"front-end\"], \"reason\": \"High latency-90 scores indicate the carts, orders, and front-end services are the most affected by the incident.\"}"
+    }
+   ],
+   "seconds": 3.611
+  },
+  {
+   "id": "carts_loss/2",
+   "root": "carts",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "front-end"
+   ],
+   "reason": "High latency-90 scores indicate the carts, orders, and front-end services are the most affected and thus likely the root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts\", \"orders\", \"front-end\"], \"reason\": \"High latency-90 scores indicate the carts, orders, and front-end services are the most affected and thus likely the root cause.\"}"
+    }
+   ],
+   "seconds": 3.645
+  },
+  {
+   "id": "carts_loss/3",
+   "root": "carts",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "front-end"
+   ],
+   "reason": "High latency-90 scores indicate the carts, orders, and front-end services are the most affected by the incident.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts\", \"orders\", \"front-end\"], \"reason\": \"High latency-90 scores indicate the carts, orders, and front-end services are the most affected by the incident.\"}"
+    }
+   ],
+   "seconds": 3.479
+  },
+  {
+   "id": "carts_mem/1",
+   "root": "carts",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "front-end"
+   ],
+   "reason": "Memory usage in carts service has an unusually high score, followed by latency increase in orders and front-end services.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts\", \"orders\", \"front-end\"], \"reason\": \"Memory usage in carts service has an unusually high score, followed by latency increase in orders and front-end services.\"}"
+    }
+   ],
+   "seconds": 3.376
+  },
+  {
+   "id": "carts_mem/2",
+   "root": "carts",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "shipping",
+    "orders"
+   ],
+   "reason": "Carts service shows an extreme increase in CPU usage, indicating a potential fault starting there.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts\", \"shipping\", \"orders\"], \"reason\": \"Carts service shows an extreme increase in CPU usage, indicating a potential fault starting there.\"}"
+    }
+   ],
+   "seconds": 3.025
+  },
+  {
+   "id": "carts_mem/3",
+   "root": "carts",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "payment",
+    "orders"
+   ],
+   "reason": "Memory usage spike in carts and high latency in payment and orders",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts\", \"payment\", \"orders\"], \"reason\": \"Memory usage spike in carts and high latency in payment and orders\"}"
+    }
+   ],
+   "seconds": 2.66
+  },
+  {
+   "id": "carts_socket/1",
+   "root": "carts",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "front-end"
+   ],
+   "reason": "High CPU usage and latency increase in carts, orders, and front-end services indicate the root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts\", \"orders\", \"front-end\"], \"reason\": \"High CPU usage and latency increase in carts, orders, and front-end services indicate the root cause.\"}"
+    }
+   ],
+   "seconds": 3.199
+  },
+  {
+   "id": "carts_socket/2",
+   "root": "carts",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "front-end"
+   ],
+   "reason": "High CPU usage in carts and latency increase in orders and front-end indicate the root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts\", \"orders\", \"front-end\"], \"reason\": \"High CPU usage in carts and latency increase in orders and front-end indicate the root cause.\"}"
+    }
+   ],
+   "seconds": 3.073
+  },
+  {
+   "id": "carts_socket/3",
+   "root": "carts",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "front-end",
+    "orders"
+   ],
+   "reason": "High CPU usage and latency increase in carts, front-end, and orders services indicate a potential root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts\", \"front-end\", \"orders\"], \"reason\": \"High CPU usage and latency increase in carts, front-end, and orders services indicate a potential root cause.\"}"
+    }
+   ],
+   "seconds": 3.28
+  },
+  {
+   "id": "catalogue_cpu/1",
+   "root": "catalogue",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "session-db",
+    "catalogue",
+    "front-end"
+   ],
+   "reason": "session-db has an extremely high diskio score, indicating a potential issue starting 30 seconds ago. catalogue shows a sudden spike in CPU usage, and front-end has a rising socket score, suggesting it's under increasing load.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"session-db\", \"catalogue\", \"front-end\"], \"reason\": \"session-db has an extremely high diskio score, indicating a potential issue starting 30 seconds ago. catalogue shows a sudden spike in CPU usage, and front-end has a rising socket score, suggesting it's under increasing load.\"}"
+    }
+   ],
+   "seconds": 4.953
+  },
+  {
+   "id": "catalogue_cpu/2",
+   "root": "catalogue",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "front-end",
+    "user-db"
+   ],
+   "reason": "High CPU usage and socket issues indicate the root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"catalogue\", \"front-end\", \"user-db\"], \"reason\": \"High CPU usage and socket issues indicate the root cause.\"}"
+    }
+   ],
+   "seconds": 2.714
+  },
+  {
+   "id": "catalogue_cpu/3",
+   "root": "catalogue",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "carts",
+    "carts-db"
+   ],
+   "reason": "High CPU usage in catalogue and carts services, with carts showing the most significant increase.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"catalogue\", \"carts\", \"carts-db\"], \"reason\": \"High CPU usage in catalogue and carts services, with carts showing the most significant increase.\"}"
+    }
+   ],
+   "seconds": 3.157
+  },
+  {
+   "id": "catalogue_delay/1",
+   "root": "catalogue",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "catalogue-db",
+    "front-end"
+   ],
+   "reason": "High latency in catalogue and front-end services, with catalogue showing the most significant increase.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"catalogue\", \"catalogue-db\", \"front-end\"], \"reason\": \"High latency in catalogue and front-end services, with catalogue showing the most significant increase.\"}"
+    }
+   ],
+   "seconds": 3.159
+  },
+  {
+   "id": "catalogue_delay/2",
+   "root": "catalogue",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "front-end",
+    "catalogue-db"
+   ],
+   "reason": "High latency-90 score indicates significant performance degradation starting from catalogue service.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"catalogue\", \"front-end\", \"catalogue-db\"], \"reason\": \"High latency-90 score indicates significant performance degradation starting from catalogue service.\"}"
+    }
+   ],
+   "seconds": 3.026
+  },
+  {
+   "id": "catalogue_delay/3",
+   "root": "catalogue",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "front-end",
+    "catalogue-db"
+   ],
+   "reason": "High latency-90 score in catalogue and front-end services, with catalogue showing a significant increase in latency-90 score.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"catalogue\", \"front-end\", \"catalogue-db\"], \"reason\": \"High latency-90 score in catalogue and front-end services, with catalogue showing a significant increase in latency-90 score.\"}"
+    }
+   ],
+   "seconds": 3.761
+  },
+  {
+   "id": "catalogue_disk/1",
+   "root": "catalogue",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "queue-master",
+    "orders-db"
+   ],
+   "reason": "High CPU usage in catalogue and queue-master, and increased disk I/O in orders-db",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"catalogue\", \"queue-master\", \"orders-db\"], \"reason\": \"High CPU usage in catalogue and queue-master, and increased disk I/O in orders-db\"}"
+    }
+   ],
+   "seconds": 3.097
+  },
+  {
+   "id": "catalogue_disk/2",
+   "root": "catalogue",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "carts",
+    "orders"
+   ],
+   "reason": "High disk I/O on catalogue, latency increase on carts, and CPU usage drop on orders indicate potential issues.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"catalogue\", \"carts\", \"orders\"], \"reason\": \"High disk I/O on catalogue, latency increase on carts, and CPU usage drop on orders indicate potential issues.\"}"
+    }
+   ],
+   "seconds": 3.348
+  },
+  {
+   "id": "catalogue_disk/3",
+   "root": "catalogue",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "carts-db",
+    "catalogue"
+   ],
+   "reason": "High disk I/O and latency metrics indicate issues in carts and catalogue services.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts\", \"carts-db\", \"catalogue\"], \"reason\": \"High disk I/O and latency metrics indicate issues in carts and catalogue services.\"}"
+    }
+   ],
+   "seconds": 3.158
+  },
+  {
+   "id": "catalogue_loss/1",
+   "root": "catalogue",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "catalogue",
+    "carts"
+   ],
+   "reason": "Payment service shows the most extreme workload drop, followed by catalogue service with NaN latency-90, indicating a potential root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"catalogue\", \"carts\"], \"reason\": \"Payment service shows the most extreme workload drop, followed by catalogue service with NaN latency-90, indicating a potential root cause.\"}"
+    }
+   ],
+   "seconds": 3.728
+  },
+  {
+   "id": "catalogue_loss/2",
+   "root": "catalogue",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "carts",
+    "user"
+   ],
+   "reason": "catalogue has an extremely high latency-90 score, indicating a severe issue starting shortly after the incident.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"catalogue\", \"carts\", \"user\"], \"reason\": \"catalogue has an extremely high latency-90 score, indicating a severe issue starting shortly after the incident.\"}"
+    }
+   ],
+   "seconds": 3.428
+  },
+  {
+   "id": "catalogue_loss/3",
+   "root": "catalogue",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "carts",
+    "orders"
+   ],
+   "reason": "High negative scores indicate unusual behavior, starting with payment and carts services.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"carts\", \"orders\"], \"reason\": \"High negative scores indicate unusual behavior, starting with payment and carts services.\"}"
+    }
+   ],
+   "seconds": 2.771
+  },
+  {
+   "id": "catalogue_mem/1",
+   "root": "catalogue",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "front-end",
+    "carts"
+   ],
+   "reason": "catalogue shows an extremely high and sudden CPU usage, indicating a potential root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"catalogue\", \"front-end\", \"carts\"], \"reason\": \"catalogue shows an extremely high and sudden CPU usage, indicating a potential root cause.\"}"
+    }
+   ],
+   "seconds": 3.096
+  },
+  {
+   "id": "catalogue_mem/2",
+   "root": "catalogue",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "front-end",
+    "orders"
+   ],
+   "reason": "catalogue shows an extremely high and sudden CPU usage, indicating a potential fault starting there.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"catalogue\", \"front-end\", \"orders\"], \"reason\": \"catalogue shows an extremely high and sudden CPU usage, indicating a potential fault starting there.\"}"
+    }
+   ],
+   "seconds": 3.097
+  },
+  {
+   "id": "catalogue_mem/3",
+   "root": "catalogue",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "front-end",
+    "orders"
+   ],
+   "reason": "catalogue shows an extreme increase in CPU usage, indicating a potential root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"catalogue\", \"front-end\", \"orders\"], \"reason\": \"catalogue shows an extreme increase in CPU usage, indicating a potential root cause.\"}"
+    }
+   ],
+   "seconds": 2.991
+  },
+  {
+   "id": "catalogue_socket/1",
+   "root": "catalogue",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "user",
+    "carts"
+   ],
+   "reason": "catalogue has an extremely high CPU usage, indicating a potential issue.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"catalogue\", \"user\", \"carts\"], \"reason\": \"catalogue has an extremely high CPU usage, indicating a potential issue.\"}"
+    }
+   ],
+   "seconds": 2.84
+  },
+  {
+   "id": "catalogue_socket/2",
+   "root": "catalogue",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "shipping",
+    "orders"
+   ],
+   "reason": "catalogue shows an extremely high and sudden CPU usage, indicating a potential fault starting there.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"catalogue\", \"shipping\", \"orders\"], \"reason\": \"catalogue shows an extremely high and sudden CPU usage, indicating a potential fault starting there.\"}"
+    }
+   ],
+   "seconds": 3.04
+  },
+  {
+   "id": "catalogue_socket/3",
+   "root": "catalogue",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "shipping",
+    "queue-master"
+   ],
+   "reason": "catalogue service shows an extremely high CPU usage starting immediately, indicating a potential root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"catalogue\", \"shipping\", \"queue-master\"], \"reason\": \"catalogue service shows an extremely high CPU usage starting immediately, indicating a potential root cause.\"}"
+    }
+   ],
+   "seconds": 3.111
+  },
+  {
+   "id": "orders_cpu/1",
+   "root": "orders",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "carts",
+    "user"
+   ],
+   "reason": "orders service shows an extremely high and sudden increase in CPU usage, indicating a potential fault starting there.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"orders\", \"carts\", \"user\"], \"reason\": \"orders service shows an extremely high and sudden increase in CPU usage, indicating a potential fault starting there.\"}"
+    }
+   ],
+   "seconds": 3.184
+  },
+  {
+   "id": "orders_cpu/2",
+   "root": "orders",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "queue-master",
+    "carts-db"
+   ],
+   "reason": "orders service shows an extreme increase in CPU usage, indicating a potential root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"orders\", \"queue-master\", \"carts-db\"], \"reason\": \"orders service shows an extreme increase in CPU usage, indicating a potential root cause.\"}"
+    }
+   ],
+   "seconds": 3.042
+  },
+  {
+   "id": "orders_cpu/3",
+   "root": "orders",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "carts-db",
+    "payment"
+   ],
+   "reason": "orders service shows an extreme increase in CPU usage, indicating a potential fault starting there.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"orders\", \"carts-db\", \"payment\"], \"reason\": \"orders service shows an extreme increase in CPU usage, indicating a potential fault starting there.\"}"
+    }
+   ],
+   "seconds": 3.034
+  },
+  {
+   "id": "orders_delay/1",
+   "root": "orders",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "shipping",
+    "payment",
+    "orders"
+   ],
+   "reason": "High latency-90 scores indicate the shipping and payment services are the most likely root causes, followed by orders.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"shipping\", \"payment\", \"orders\"], \"reason\": \"High latency-90 scores indicate the shipping and payment services are the most likely root causes, followed by orders.\"}"
+    }
+   ],
+   "seconds": 3.318
+  },
+  {
+   "id": "orders_delay/2",
+   "root": "orders",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "shipping"
+   ],
+   "reason": "High latency-90 scores indicate the payment, orders, and shipping services are the most likely to be the root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"orders\", \"shipping\"], \"reason\": \"High latency-90 scores indicate the payment, orders, and shipping services are the most likely to be the root cause.\"}"
+    }
+   ],
+   "seconds": 3.441
+  },
+  {
+   "id": "orders_delay/3",
+   "root": "orders",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "shipping"
+   ],
+   "reason": "High latency-90 scores indicate the payment, orders, and shipping services are the most likely to be the root cause of the incident.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"orders\", \"shipping\"], \"reason\": \"High latency-90 scores indicate the payment, orders, and shipping services are the most likely to be the root cause of the incident.\"}"
+    }
+   ],
+   "seconds": 3.621
+  },
+  {
+   "id": "orders_disk/1",
+   "root": "orders",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "rabbitmq",
+    "shipping",
+    "carts"
+   ],
+   "reason": "High disk I/O and CPU usage indicate the root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"rabbitmq\", \"shipping\", \"carts\"], \"reason\": \"High disk I/O and CPU usage indicate the root cause.\"}"
+    }
+   ],
+   "seconds": 2.752
+  },
+  {
+   "id": "orders_disk/2",
+   "root": "orders",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "shipping",
+    "carts"
+   ],
+   "reason": "Orders service has the highest unusual CPU score, followed by shipping and carts with socket issues.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"orders\", \"shipping\", \"carts\"], \"reason\": \"Orders service has the highest unusual CPU score, followed by shipping and carts with socket issues.\"}"
+    }
+   ],
+   "seconds": 3.039
+  },
+  {
+   "id": "orders_disk/3",
+   "root": "orders",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "front-end",
+    "payment"
+   ],
+   "reason": "orders has an extremely high diskio score, front-end and payment have socket metrics slightly above normal.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"orders\", \"front-end\", \"payment\"], \"reason\": \"orders has an extremely high diskio score, front-end and payment have socket metrics slightly above normal.\"}"
+    }
+   ],
+   "seconds": 3.202
+  },
+  {
+   "id": "orders_loss/1",
+   "root": "orders",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "front-end",
+    "payment"
+   ],
+   "reason": "Orders and front-end have the highest unusual error rates, indicating they are the most likely to be the root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"orders\", \"front-end\", \"payment\"], \"reason\": \"Orders and front-end have the highest unusual error rates, indicating they are the most likely to be the root cause.\"}"
+    }
+   ],
+   "seconds": 3.363
+  },
+  {
+   "id": "orders_loss/2",
+   "root": "orders",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "front-end",
+    "payment"
+   ],
+   "reason": "Orders service shows a significant increase in latency-90 score, indicating a potential issue there. Front-end and payment services also show unusual metrics, though less dramatically.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"orders\", \"front-end\", \"payment\"], \"reason\": \"Orders service shows a significant increase in latency-90 score, indicating a potential issue there. Front-end and payment services also show unusual metrics, though less dramatically.\"}"
+    }
+   ],
+   "seconds": 3.438
+  },
+  {
+   "id": "orders_loss/3",
+   "root": "orders",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "session-db",
+    "payment",
+    "shipping"
+   ],
+   "reason": "High disk I/O scores indicate the issue likely starts with session-db, affecting payment and shipping due to their dependencies.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"session-db\", \"payment\", \"shipping\"], \"reason\": \"High disk I/O scores indicate the issue likely starts with session-db, affecting payment and shipping due to their dependencies.\"}"
+    }
+   ],
+   "seconds": 3.284
+  },
+  {
+   "id": "orders_mem/1",
+   "root": "orders",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "shipping",
+    "rabbitmq"
+   ],
+   "reason": "High CPU usage in orders and shipping services, with rabbitmq showing a slight decrease in CPU.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"orders\", \"shipping\", \"rabbitmq\"], \"reason\": \"High CPU usage in orders and shipping services, with rabbitmq showing a slight decrease in CPU.\"}"
+    }
+   ],
+   "seconds": 3.208
+  },
+  {
+   "id": "orders_mem/2",
+   "root": "orders",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "carts",
+    "user"
+   ],
+   "reason": "orders service shows an extremely high CPU usage, indicating a potential fault starting there.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"orders\", \"carts\", \"user\"], \"reason\": \"orders service shows an extremely high CPU usage, indicating a potential fault starting there.\"}"
+    }
+   ],
+   "seconds": 3.01
+  },
+  {
+   "id": "orders_mem/3",
+   "root": "orders",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "payment",
+    "user-db"
+   ],
+   "reason": "High latency and socket issues indicate the 'orders' service as the root cause, followed by 'payment' and 'user-db'",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"orders\", \"payment\", \"user-db\"], \"reason\": \"High latency and socket issues indicate the 'orders' service as the root cause, followed by 'payment' and 'user-db'\"}"
+    }
+   ],
+   "seconds": 3.684
+  },
+  {
+   "id": "orders_socket/1",
+   "root": "orders",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "user",
+    "orders-db"
+   ],
+   "reason": "High CPU usage and latency increase in orders and user services",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"orders\", \"user\", \"orders-db\"], \"reason\": \"High CPU usage and latency increase in orders and user services\"}"
+    }
+   ],
+   "seconds": 2.607
+  },
+  {
+   "id": "orders_socket/2",
+   "root": "orders",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "shipping",
+    "payment"
+   ],
+   "reason": "Orders service has the highest latency-90 score and first became unusual earliest.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"orders\", \"shipping\", \"payment\"], \"reason\": \"Orders service has the highest latency-90 score and first became unusual earliest.\"}"
+    }
+   ],
+   "seconds": 2.882
+  },
+  {
+   "id": "orders_socket/3",
+   "root": "orders",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "shipping",
+    "payment"
+   ],
+   "reason": "orders service shows an extreme increase in CPU usage, indicating a potential root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"orders\", \"shipping\", \"payment\"], \"reason\": \"orders service shows an extreme increase in CPU usage, indicating a potential root cause.\"}"
+    }
+   ],
+   "seconds": 2.861
+  },
+  {
+   "id": "payment_cpu/1",
+   "root": "payment",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "carts"
+   ],
+   "reason": "High CPU usage and latency increase in payment and orders services, indicating a root cause there.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"orders\", \"carts\"], \"reason\": \"High CPU usage and latency increase in payment and orders services, indicating a root cause there.\"}"
+    }
+   ],
+   "seconds": 3.086
+  },
+  {
+   "id": "payment_cpu/2",
+   "root": "payment",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "carts"
+   ],
+   "reason": "The payment service shows an extremely high and sudden increase in CPU usage, indicating a potential fault starting there. Orders and carts follow with latency increases, suggesting they are affected by the issue.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"orders\", \"carts\"], \"reason\": \"The payment service shows an extremely high and sudden increase in CPU usage, indicating a potential fault starting there. Orders and carts follow with latency increases, suggesting they are affected by the issue.\"}"
+    }
+   ],
+   "seconds": 4.278
+  },
+  {
+   "id": "payment_cpu/3",
+   "root": "payment",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "carts-db"
+   ],
+   "reason": "High CPU usage in payment service and latency increase in orders service indicate potential root causes.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"orders\", \"carts-db\"], \"reason\": \"High CPU usage in payment service and latency increase in orders service indicate potential root causes.\"}"
+    }
+   ],
+   "seconds": 3.058
+  },
+  {
+   "id": "payment_delay/1",
+   "root": "payment",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "queue-master",
+    "carts-db"
+   ],
+   "reason": "High latency and CPU spikes in payment and queue-master services, along with increased disk I/O in carts-db.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"queue-master\", \"carts-db\"], \"reason\": \"High latency and CPU spikes in payment and queue-master services, along with increased disk I/O in carts-db.\"}"
+    }
+   ],
+   "seconds": 3.452
+  },
+  {
+   "id": "payment_delay/2",
+   "root": "payment",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "carts-db"
+   ],
+   "reason": "High latency-90 scores indicate the payment and orders services are the most affected, with carts-db showing unusual CPU usage.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"orders\", \"carts-db\"], \"reason\": \"High latency-90 scores indicate the payment and orders services are the most affected, with carts-db showing unusual CPU usage.\"}"
+    }
+   ],
+   "seconds": 3.579
+  },
+  {
+   "id": "payment_delay/3",
+   "root": "payment",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "carts"
+   ],
+   "reason": "High latency-90 scores indicate the payment and orders services are the most affected, with payment showing the most significant deviation.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"orders\", \"carts\"], \"reason\": \"High latency-90 scores indicate the payment and orders services are the most affected, with payment showing the most significant deviation.\"}"
+    }
+   ],
+   "seconds": 3.545
+  },
+  {
+   "id": "payment_disk/1",
+   "root": "payment",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "carts"
+   ],
+   "reason": "Memory usage in payment service spiked significantly, while orders service showed unusual socket usage.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"orders\", \"carts\"], \"reason\": \"Memory usage in payment service spiked significantly, while orders service showed unusual socket usage.\"}"
+    }
+   ],
+   "seconds": 2.937
+  },
+  {
+   "id": "payment_disk/2",
+   "root": "payment",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "carts-db",
+    "orders"
+   ],
+   "reason": "payment has an extremely high diskio score, indicating a potential issue there first.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"carts-db\", \"orders\"], \"reason\": \"payment has an extremely high diskio score, indicating a potential issue there first.\"}"
+    }
+   ],
+   "seconds": 2.982
+  },
+  {
+   "id": "payment_disk/3",
+   "root": "payment",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "carts",
+    "queue-master"
+   ],
+   "reason": "payment has an extremely high diskio score, indicating a sudden and significant increase in disk I/O, which is the most unusual metric among all services.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"carts\", \"queue-master\"], \"reason\": \"payment has an extremely high diskio score, indicating a sudden and significant increase in disk I/O, which is the most unusual metric among all services.\"}"
+    }
+   ],
+   "seconds": 3.895
+  },
+  {
+   "id": "payment_loss/1",
+   "root": "payment",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "front-end",
+    "payment"
+   ],
+   "reason": "Orders and front-end show the highest error rates, indicating they are likely affected by the issue.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"orders\", \"front-end\", \"payment\"], \"reason\": \"Orders and front-end show the highest error rates, indicating they are likely affected by the issue.\"}"
+    }
+   ],
+   "seconds": 3.124
+  },
+  {
+   "id": "payment_loss/2",
+   "root": "payment",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "queue-master",
+    "orders"
+   ],
+   "reason": "High latency-90 score and first unusual after 45s indicate payment service is the root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"queue-master\", \"orders\"], \"reason\": \"High latency-90 score and first unusual after 45s indicate payment service is the root cause.\"}"
+    }
+   ],
+   "seconds": 3.321
+  },
+  {
+   "id": "payment_loss/3",
+   "root": "payment",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "shipping"
+   ],
+   "reason": "payment has NaN latency, orders has high error rate, shipping has very low workload",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"orders\", \"shipping\"], \"reason\": \"payment has NaN latency, orders has high error rate, shipping has very low workload\"}"
+    }
+   ],
+   "seconds": 2.855
+  },
+  {
+   "id": "payment_mem/1",
+   "root": "payment",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "queue-master"
+   ],
+   "reason": "The payment service shows an extremely high and sudden increase in CPU usage, while the orders service exhibits a significant rise in latency-90.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"orders\", \"queue-master\"], \"reason\": \"The payment service shows an extremely high and sudden increase in CPU usage, while the orders service exhibits a significant rise in latency-90.\"}"
+    }
+   ],
+   "seconds": 3.697
+  },
+  {
+   "id": "payment_mem/2",
+   "root": "payment",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "queue-master"
+   ],
+   "reason": "High CPU usage and latency increase in payment and orders services, with payment showing the most unusual metric.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"orders\", \"queue-master\"], \"reason\": \"High CPU usage and latency increase in payment and orders services, with payment showing the most unusual metric.\"}"
+    }
+   ],
+   "seconds": 3.206
+  },
+  {
+   "id": "payment_mem/3",
+   "root": "payment",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "rabbitmq"
+   ],
+   "reason": "High CPU usage and latency increase in payment and orders services, indicating a potential issue there.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"orders\", \"rabbitmq\"], \"reason\": \"High CPU usage and latency increase in payment and orders services, indicating a potential issue there.\"}"
+    }
+   ],
+   "seconds": 3.054
+  },
+  {
+   "id": "payment_socket/1",
+   "root": "payment",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "shipping",
+    "carts-db"
+   ],
+   "reason": "payment service shows extreme CPU usage, shipping latency increase, carts-db socket issues",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"shipping\", \"carts-db\"], \"reason\": \"payment service shows extreme CPU usage, shipping latency increase, carts-db socket issues\"}"
+    }
+   ],
+   "seconds": 2.925
+  },
+  {
+   "id": "payment_socket/2",
+   "root": "payment",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "shipping"
+   ],
+   "reason": "High CPU usage and latency spikes in payment, orders, and shipping services indicate the root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"orders\", \"shipping\"], \"reason\": \"High CPU usage and latency spikes in payment, orders, and shipping services indicate the root cause.\"}"
+    }
+   ],
+   "seconds": 3.063
+  },
+  {
+   "id": "payment_socket/3",
+   "root": "payment",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "shipping"
+   ],
+   "reason": "High CPU usage and latency increase in payment, orders, and shipping services indicate a root cause there.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"payment\", \"orders\", \"shipping\"], \"reason\": \"High CPU usage and latency increase in payment, orders, and shipping services indicate a root cause there.\"}"
+    }
+   ],
+   "seconds": 3.138
+  },
+  {
+   "id": "user_cpu/1",
+   "root": "user",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "user",
+    "front-end",
+    "orders"
+   ],
+   "reason": "High CPU usage and socket metrics indicate the user, front-end, and orders services are the most likely to be the root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"user\", \"front-end\", \"orders\"], \"reason\": \"High CPU usage and socket metrics indicate the user, front-end, and orders services are the most likely to be the root cause.\"}"
+    }
+   ],
+   "seconds": 3.589
+  },
+  {
+   "id": "user_cpu/2",
+   "root": "user",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "user",
+    "payment",
+    "queue-master"
+   ],
+   "reason": "User service shows an extremely high and sudden increase in CPU usage.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"user\", \"payment\", \"queue-master\"], \"reason\": \"User service shows an extremely high and sudden increase in CPU usage.\"}"
+    }
+   ],
+   "seconds": 2.795
+  },
+  {
+   "id": "user_cpu/3",
+   "root": "user",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "user",
+    "orders",
+    "carts"
+   ],
+   "reason": "User service shows an extremely high CPU usage, indicating a potential issue there. Orders and carts services show latency increases, suggesting they might be affected by the root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"user\", \"orders\", \"carts\"], \"reason\": \"User service shows an extremely high CPU usage, indicating a potential issue there. Orders and carts services show latency increases, suggesting they might be affected by the root cause.\"}"
+    }
+   ],
+   "seconds": 3.965
+  },
+  {
+   "id": "user_delay/1",
+   "root": "user",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "user",
+    "front-end",
+    "user-db"
+   ],
+   "reason": "User service latency suddenly spiked to an extremely high value, indicating a potential issue there.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"user\", \"front-end\", \"user-db\"], \"reason\": \"User service latency suddenly spiked to an extremely high value, indicating a potential issue there.\"}"
+    }
+   ],
+   "seconds": 2.996
+  },
+  {
+   "id": "user_delay/2",
+   "root": "user",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "user",
+    "orders",
+    "front-end"
+   ],
+   "reason": "High latency metrics indicate the user, orders, and front-end services are the most affected by the incident.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"user\", \"orders\", \"front-end\"], \"reason\": \"High latency metrics indicate the user, orders, and front-end services are the most affected by the incident.\"}"
+    }
+   ],
+   "seconds": 3.24
+  },
+  {
+   "id": "user_delay/3",
+   "root": "user",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "user",
+    "orders",
+    "front-end"
+   ],
+   "reason": "High latency metrics indicate the user, orders, and front-end services are the most affected by the incident.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"user\", \"orders\", \"front-end\"], \"reason\": \"High latency metrics indicate the user, orders, and front-end services are the most affected by the incident.\"}"
+    }
+   ],
+   "seconds": 3.216
+  },
+  {
+   "id": "user_disk/1",
+   "root": "user",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "user",
+    "rabbitmq",
+    "user-db"
+   ],
+   "reason": "User service has an extremely high memory usage score.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"user\", \"rabbitmq\", \"user-db\"], \"reason\": \"User service has an extremely high memory usage score.\"}"
+    }
+   ],
+   "seconds": 2.572
+  },
+  {
+   "id": "user_disk/2",
+   "root": "user",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "user",
+    "user-db",
+    "orders"
+   ],
+   "reason": "User service shows extreme diskio usage starting at the same time as orders service latency increases",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"user\", \"user-db\", \"orders\"], \"reason\": \"User service shows extreme diskio usage starting at the same time as orders service latency increases\"}"
+    }
+   ],
+   "seconds": 2.935
+  },
+  {
+   "id": "user_disk/3",
+   "root": "user",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "user",
+    "user-db",
+    "orders"
+   ],
+   "reason": "user service has an extremely high diskio score, indicating a potential issue starting there",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"user\", \"user-db\", \"orders\"], \"reason\": \"user service has an extremely high diskio score, indicating a potential issue starting there\"}"
+    }
+   ],
+   "seconds": 2.873
+  },
+  {
+   "id": "user_loss/1",
+   "root": "user",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "carts-db",
+    "user-db",
+    "payment"
+   ],
+   "reason": "High negative scores indicate significant drops in CPU usage, suggesting potential issues in these services.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"carts-db\", \"user-db\", \"payment\"], \"reason\": \"High negative scores indicate significant drops in CPU usage, suggesting potential issues in these services.\"}"
+    }
+   ],
+   "seconds": 3.082
+  },
+  {
+   "id": "user_loss/2",
+   "root": "user",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "user",
+    "front-end",
+    "shipping"
+   ],
+   "reason": "User service shows extreme latency-90 score, front-end and shipping show sudden drops in workload",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"user\", \"front-end\", \"shipping\"], \"reason\": \"User service shows extreme latency-90 score, front-end and shipping show sudden drops in workload\"}"
+    }
+   ],
+   "seconds": 3.081
+  },
+  {
+   "id": "user_loss/3",
+   "root": "user",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "front-end",
+    "orders",
+    "carts-db"
+   ],
+   "reason": "High error rate in front-end and unusual latency-90 in user service",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"front-end\", \"orders\", \"carts-db\"], \"reason\": \"High error rate in front-end and unusual latency-90 in user service\"}"
+    }
+   ],
+   "seconds": 2.958
+  },
+  {
+   "id": "user_mem/1",
+   "root": "user",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "user",
+    "orders",
+    "front-end"
+   ],
+   "reason": "Memory usage spike in user service is the most unusual metric and indicates a potential root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"user\", \"orders\", \"front-end\"], \"reason\": \"Memory usage spike in user service is the most unusual metric and indicates a potential root cause.\"}"
+    }
+   ],
+   "seconds": 3.018
+  },
+  {
+   "id": "user_mem/2",
+   "root": "user",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "user",
+    "orders",
+    "front-end"
+   ],
+   "reason": "User service has an extremely high memory usage score, indicating a severe issue.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"user\", \"orders\", \"front-end\"], \"reason\": \"User service has an extremely high memory usage score, indicating a severe issue.\"}"
+    }
+   ],
+   "seconds": 2.852
+  },
+  {
+   "id": "user_mem/3",
+   "root": "user",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "user",
+    "front-end",
+    "orders"
+   ],
+   "reason": "User service shows an extremely high memory usage score, indicating a potential issue.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"user\", \"front-end\", \"orders\"], \"reason\": \"User service shows an extremely high memory usage score, indicating a potential issue.\"}"
+    }
+   ],
+   "seconds": 2.856
+  },
+  {
+   "id": "user_socket/1",
+   "root": "user",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "user",
+    "carts-db",
+    "payment"
+   ],
+   "reason": "User service latency spike is the most unusual metric and indicates a potential root cause.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"user\", \"carts-db\", \"payment\"], \"reason\": \"User service latency spike is the most unusual metric and indicates a potential root cause.\"}"
+    }
+   ],
+   "seconds": 2.954
+  },
+  {
+   "id": "user_socket/2",
+   "root": "user",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "user",
+    "orders",
+    "front-end"
+   ],
+   "reason": "High CPU usage and latency increase in user, orders, and front-end services indicate potential root causes.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"user\", \"orders\", \"front-end\"], \"reason\": \"High CPU usage and latency increase in user, orders, and front-end services indicate potential root causes.\"}"
+    }
+   ],
+   "seconds": 3.162
+  },
+  {
+   "id": "user_socket/3",
+   "root": "user",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "user",
+    "orders",
+    "front-end"
+   ],
+   "reason": "User service shows extreme CPU usage, orders service latency increased significantly, front-end latency also increased.",
+   "steps": [
+    {
+     "reply": "{\"fault\": true, \"ranking\": [\"user\", \"orders\", \"front-end\"], \"reason\": \"User service shows extreme CPU usage, orders service latency increased significantly, front-end latency also increased.\"}"
+    }
+   ],
+   "seconds": 2.448
+  }
+ ]
+}

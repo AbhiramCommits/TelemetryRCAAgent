@@ -1,0 +1,1291 @@
+{
+ "agent": "loudest",
+ "scores": {
+  "faults": 90,
+  "top1": {
+   "rate": 0.8555555555555555,
+   "low": 0.7777777777777778,
+   "high": 0.9222222222222223
+  },
+  "top3": {
+   "rate": 0.9777777777777777,
+   "low": 0.9444444444444444,
+   "high": 1.0
+  },
+  "top1_by_type": {
+   "cpu": "14/15",
+   "delay": "12/15",
+   "disk": "14/15",
+   "loss": "8/15",
+   "mem": "15/15",
+   "socket": "14/15"
+  },
+  "unanswered": 0
+ },
+ "seconds_per_case": {
+  "median": 0.004,
+  "p95": 0.004
+ },
+ "cases": [
+  {
+   "id": "carts_cpu/1",
+   "root": "carts",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "front-end"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "carts_cpu/2",
+   "root": "carts",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders-db",
+    "orders"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "carts_cpu/3",
+   "root": "carts",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "front-end"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "carts_delay/1",
+   "root": "carts",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "front-end",
+    "orders"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "carts_delay/2",
+   "root": "carts",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "front-end",
+    "orders"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "carts_delay/3",
+   "root": "carts",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "front-end",
+    "orders"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "carts_disk/1",
+   "root": "carts",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "front-end",
+    "rabbitmq"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "carts_disk/2",
+   "root": "carts",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "shipping"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "carts_disk/3",
+   "root": "carts",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "catalogue"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "carts_loss/1",
+   "root": "carts",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "front-end"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "carts_loss/2",
+   "root": "carts",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "front-end"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "carts_loss/3",
+   "root": "carts",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "front-end"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "carts_mem/1",
+   "root": "carts",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "payment"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "carts_mem/2",
+   "root": "carts",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "shipping",
+    "orders"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "carts_mem/3",
+   "root": "carts",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "payment"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "carts_socket/1",
+   "root": "carts",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "front-end"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "carts_socket/2",
+   "root": "carts",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "orders",
+    "front-end"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "carts_socket/3",
+   "root": "carts",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "carts",
+    "front-end",
+    "orders"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "catalogue_cpu/1",
+   "root": "catalogue",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "session-db",
+    "catalogue",
+    "carts"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "catalogue_cpu/2",
+   "root": "catalogue",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "front-end",
+    "carts-db"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "catalogue_cpu/3",
+   "root": "catalogue",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "carts",
+    "shipping"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "catalogue_delay/1",
+   "root": "catalogue",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "carts-db",
+    "catalogue-db"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "catalogue_delay/2",
+   "root": "catalogue",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "front-end",
+    "catalogue-db"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "catalogue_delay/3",
+   "root": "catalogue",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "front-end",
+    "catalogue-db"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "catalogue_disk/1",
+   "root": "catalogue",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "queue-master",
+    "shipping"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "catalogue_disk/2",
+   "root": "catalogue",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "carts",
+    "carts-db"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "catalogue_disk/3",
+   "root": "catalogue",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "carts",
+    "shipping"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "catalogue_loss/1",
+   "root": "catalogue",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "front-end",
+    "catalogue",
+    "user"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "catalogue_loss/2",
+   "root": "catalogue",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "front-end",
+    "user"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "catalogue_loss/3",
+   "root": "catalogue",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "front-end",
+    "user",
+    "catalogue"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "catalogue_mem/1",
+   "root": "catalogue",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "front-end",
+    "carts"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "catalogue_mem/2",
+   "root": "catalogue",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "orders",
+    "front-end"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "catalogue_mem/3",
+   "root": "catalogue",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "front-end",
+    "orders"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "catalogue_socket/1",
+   "root": "catalogue",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "user-db",
+    "front-end"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "catalogue_socket/2",
+   "root": "catalogue",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "shipping",
+    "orders"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "catalogue_socket/3",
+   "root": "catalogue",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "catalogue",
+    "queue-master",
+    "shipping"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "orders_cpu/1",
+   "root": "orders",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "carts",
+    "user"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "orders_cpu/2",
+   "root": "orders",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "queue-master",
+    "carts-db"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "orders_cpu/3",
+   "root": "orders",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "carts-db",
+    "payment"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "orders_delay/1",
+   "root": "orders",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "shipping",
+    "payment",
+    "user"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "orders_delay/2",
+   "root": "orders",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "shipping"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "orders_delay/3",
+   "root": "orders",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "shipping"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "orders_disk/1",
+   "root": "orders",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "catalogue-db",
+    "rabbitmq",
+    "orders"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "orders_disk/2",
+   "root": "orders",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "user-db",
+    "orders-db"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "orders_disk/3",
+   "root": "orders",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "front-end",
+    "shipping"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "orders_loss/1",
+   "root": "orders",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "front-end",
+    "payment"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "orders_loss/2",
+   "root": "orders",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "front-end",
+    "payment"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "orders_loss/3",
+   "root": "orders",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "session-db",
+    "front-end",
+    "orders"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "orders_mem/1",
+   "root": "orders",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "queue-master",
+    "front-end"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "orders_mem/2",
+   "root": "orders",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "carts",
+    "user"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "orders_mem/3",
+   "root": "orders",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "user-db",
+    "payment"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "orders_socket/1",
+   "root": "orders",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "user",
+    "shipping"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "orders_socket/2",
+   "root": "orders",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "shipping",
+    "payment"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "orders_socket/3",
+   "root": "orders",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "shipping",
+    "payment"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "payment_cpu/1",
+   "root": "payment",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "carts"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "payment_cpu/2",
+   "root": "payment",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "carts"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "payment_cpu/3",
+   "root": "payment",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "carts-db"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "payment_delay/1",
+   "root": "payment",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "shipping",
+    "catalogue-db"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "payment_delay/2",
+   "root": "payment",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "carts-db"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "payment_delay/3",
+   "root": "payment",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "front-end"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "payment_disk/1",
+   "root": "payment",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "catalogue-db",
+    "orders"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "payment_disk/2",
+   "root": "payment",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "user",
+    "carts-db"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "payment_disk/3",
+   "root": "payment",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "carts",
+    "queue-master"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "payment_loss/1",
+   "root": "payment",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "front-end",
+    "payment"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "payment_loss/2",
+   "root": "payment",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "carts"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "payment_loss/3",
+   "root": "payment",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "orders",
+    "payment",
+    "shipping"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "payment_mem/1",
+   "root": "payment",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "queue-master"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "payment_mem/2",
+   "root": "payment",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "queue-master"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "payment_mem/3",
+   "root": "payment",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "user-db"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "payment_socket/1",
+   "root": "payment",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "shipping",
+    "carts-db"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "payment_socket/2",
+   "root": "payment",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "shipping"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "payment_socket/3",
+   "root": "payment",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "payment",
+    "orders",
+    "shipping"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "user_cpu/1",
+   "root": "user",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "user",
+    "payment",
+    "shipping"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "user_cpu/2",
+   "root": "user",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "user",
+    "payment",
+    "queue-master"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "user_cpu/3",
+   "root": "user",
+   "type": "cpu",
+   "fault": true,
+   "ranking": [
+    "user",
+    "orders",
+    "front-end"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "user_delay/1",
+   "root": "user",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "user",
+    "front-end",
+    "user-db"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "user_delay/2",
+   "root": "user",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "user",
+    "orders",
+    "front-end"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "user_delay/3",
+   "root": "user",
+   "type": "delay",
+   "fault": true,
+   "ranking": [
+    "user",
+    "orders",
+    "front-end"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "user_disk/1",
+   "root": "user",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "user",
+    "shipping",
+    "carts-db"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "user_disk/2",
+   "root": "user",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "user",
+    "orders",
+    "user-db"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "user_disk/3",
+   "root": "user",
+   "type": "disk",
+   "fault": true,
+   "ranking": [
+    "user",
+    "user-db",
+    "queue-master"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "user_loss/1",
+   "root": "user",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "front-end",
+    "carts",
+    "carts-db"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "user_loss/2",
+   "root": "user",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "user",
+    "front-end",
+    "user-db"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "user_loss/3",
+   "root": "user",
+   "type": "loss",
+   "fault": true,
+   "ranking": [
+    "front-end",
+    "orders",
+    "user"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "user_mem/1",
+   "root": "user",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "user",
+    "orders",
+    "front-end"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "user_mem/2",
+   "root": "user",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "user",
+    "orders",
+    "front-end"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "user_mem/3",
+   "root": "user",
+   "type": "mem",
+   "fault": true,
+   "ranking": [
+    "user",
+    "front-end",
+    "orders"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "user_socket/1",
+   "root": "user",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "user",
+    "front-end",
+    "carts-db"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.005
+  },
+  {
+   "id": "user_socket/2",
+   "root": "user",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "user",
+    "orders",
+    "front-end"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  },
+  {
+   "id": "user_socket/3",
+   "root": "user",
+   "type": "socket",
+   "fault": true,
+   "ranking": [
+    "session-db",
+    "user",
+    "orders"
+   ],
+   "reason": "loudest",
+   "steps": [],
+   "seconds": 0.004
+  }
+ ]
+}
