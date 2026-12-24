@@ -1,35 +1,44 @@
-"""LLM Client protocol, RuleBasedLLM, and AnthropicLLM."""
+"""Chat client for any OpenAI-compatible endpoint."""
 
-from abc import ABC, abstractmethod
-from typing import Any, Dict, List
+from __future__ import annotations
 
+import json
+import time
+import urllib.request
+from dataclasses import dataclass
 
-class LLMClient(ABC):
-    @abstractmethod
-    def score_candidates(self, evidence: List[Dict[str, Any]], candidates: List[str]) -> List[Dict[str, Any]]:
-        pass
-
-
-class RuleBasedLLM(LLMClient):
-    def score_candidates(self, evidence: List[Dict[str, Any]], candidates: List[str]) -> List[Dict[str, Any]]:
-        scored = []
-        for idx, cand in enumerate(candidates):
-            # Deterministic scoring based on upstream position, residual magnitude, etc.
-            base_score = 0.95 - (idx * 0.15)
-            scored.append({
-                "entity": cand,
-                "score": max(0.1, round(base_score, 2)),
-                "reason": "Upstream dependency in topological DAG with earliest anomaly onset and highest residual magnitude."
-            })
-        scored.sort(key=lambda x: x["score"], reverse=True)
-        return scored
+from telemetry_rca.config import settings
 
 
-class AnthropicLLM(LLMClient):
-    def __init__(self, api_key: str = "") -> None:
-        self.api_key = api_key
-        self.fallback = RuleBasedLLM()
+@dataclass
+class Usage:
+    calls: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    seconds: float = 0.0
 
-    def score_candidates(self, evidence: List[Dict[str, Any]], candidates: List[str]) -> List[Dict[str, Any]]:
-        # Fallback to rule-based deterministic reasoning if no API key
-        return self.fallback.score_candidates(evidence, candidates)
+
+class ChatClient:
+    def __init__(self) -> None:
+        self.usage = Usage()
+
+    def __call__(self, messages: list[dict]) -> str:
+        body = {
+            "model": settings.llm_model,
+            "messages": messages,
+            "temperature": 0,
+            "max_tokens": 400,
+        }
+        headers = {"Content-Type": "application/json"}
+        if settings.llm_api_key:
+            headers["Authorization"] = f"Bearer {settings.llm_api_key}"
+        url = f"{settings.llm_url.rstrip('/')}/chat/completions"
+        request = urllib.request.Request(url, json.dumps(body).encode(), headers)
+        started = time.perf_counter()
+        with urllib.request.urlopen(request, timeout=300) as response:
+            answer = json.load(response)
+        self.usage.calls += 1
+        self.usage.seconds += time.perf_counter() - started
+        self.usage.prompt_tokens += answer["usage"]["prompt_tokens"]
+        self.usage.completion_tokens += answer["usage"]["completion_tokens"]
+        return answer["choices"][0]["message"]["content"]

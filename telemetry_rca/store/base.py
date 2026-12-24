@@ -1,28 +1,45 @@
-"""Telemetry store interface."""
+"""What the detector and the agent need from a telemetry store."""
+
+from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Dict, List
+from dataclasses import dataclass, field
 
-from telemetry_rca.schema import Incident, Window
+
+@dataclass(frozen=True)
+class Window:
+    entity: str
+    ts: int
+    features: dict[str, float] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class LogCount:
+    entity: str
+    ts: int
+    template_id: int
+    level: str
+    message: str
+    count: int
 
 
 class TelemetryStore(ABC):
-    @abstractmethod
-    def write_windows(self, windows: List[Window]) -> None:
-        pass
+    """Ranges include ``t0`` and exclude ``t1``; rows come back in time order."""
 
     @abstractmethod
-    def read_entity_range(self, entity: str, t0: int, t1: int) -> List[Window]:
-        pass
+    def write_windows(self, windows: list[Window]) -> None: ...
 
     @abstractmethod
-    def write_incident(self, incident: Incident) -> None:
-        pass
+    def write_logs(self, logs: list[LogCount]) -> None: ...
 
     @abstractmethod
-    def read_incidents(self, entity: str, limit: int = 10) -> List[Incident]:
-        pass
+    def read_windows(self, entity: str, t0: int, t1: int) -> list[Window]: ...
 
     @abstractmethod
-    def read_neighbors_range(self, entities: List[str], t0: int, t1: int) -> Dict[str, List[Window]]:
-        pass
+    def read_logs(self, entity: str, t0: int, t1: int) -> list[LogCount]: ...
+
+    @abstractmethod
+    def write_incident(self, incident_id: str, ts: int, report: dict) -> None: ...
+
+    @abstractmethod
+    def read_incident(self, incident_id: str) -> dict | None: ...

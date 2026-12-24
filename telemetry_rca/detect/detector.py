@@ -1,94 +1,117 @@
-"""Anomaly detector combining forecast residual z-score with seasonal baseline."""
+"""Turn window scores into alerts and incidents."""
 
-import pickle
-from pathlib import Path
+from __future__ import annotations
+
+from dataclasses import dataclass
 
 import numpy as np
-import pandas as pd
-import torch
 
-from telemetry_rca.detect.model import TemporalForecaster
-from telemetry_rca.simulate.topology import get_entities
+from telemetry_rca.config import WINDOW_S
+from telemetry_rca.detect.baseline import SeasonalBaseline
+from telemetry_rca.detect.model import Forecaster, residuals, train
 
-
-class Anomaly:
-    def __init__(self, entity: str, ts: int, score: float, contributing_signals: list[str]) -> None:
-        self.entity = entity
-        self.ts = ts
-        self.score = score
-        self.contributing_signals = contributing_signals
+RUN = 2  # windows in a row that must be over the threshold
+JOIN_S = 600  # alerts closer than this belong to one incident
+MODES = ("baseline", "forecast", "combined")
 
 
-class AnomalyDetector:
-    def __init__(self, mode: str = "combined") -> None:
-        self.mode = mode
-        self.baseline = None
-        self.models = {}
-        self.scalers = {}
-        self._load_artifacts()
+@dataclass
+class Incident:
+    start: int  # start of the first window over the threshold
+    detected: int  # end of the window that completed the run
+    end: int
+    entities: list[str]
 
-    def _load_artifacts(self) -> None:
-        models_dir = Path("models")
-        baseline_path = models_dir / "baseline.pkl"
-        if baseline_path.exists():
-            with open(baseline_path, "rb") as f:
-                self.baseline = pickle.load(f)
 
-        for entity in get_entities():
-            m_path = models_dir / f"model_{entity}.pt"
-            if m_path.exists():
-                checkpoint = torch.load(m_path, map_location="cpu", weights_only=False)
-                model = TemporalForecaster(input_dim=5, hidden_dim=16, horizon=6)
-                model.load_state_dict(checkpoint["model_state"])
-                model.eval()
-                self.models[entity] = model
-                self.scalers[entity] = (checkpoint["mean"], checkpoint["std"])
+def find_incidents(over: np.ndarray, ts: np.ndarray, entities: list[str]) -> list[Incident]:
+    """``over`` is time x service. Alerts of all services within ``JOIN_S`` are one incident."""
+    run = over.copy()
+    for step in range(1, RUN):
+        run[step:] &= over[:-step]
+        run[:step] = False
+    incidents: list[Incident] = []
+    for row in np.flatnonzero(run.any(axis=1)):
+        names = [entities[e] for e in np.flatnonzero(run[row])]
+        first, now = int(ts[row]) - (RUN - 1) * WINDOW_S, int(ts[row]) + WINDOW_S
+        if incidents and first - incidents[-1].end <= JOIN_S:
+            last = incidents[-1]
+            last.end = now
+            last.entities += [n for n in names if n not in last.entities]
+        else:
+            incidents.append(Incident(first, now, now, names))
+    return incidents
 
-    def detect(self, df_metrics: pd.DataFrame, threshold: float = 3.0) -> list[Anomaly]:
-        anomalies = []
-        metrics = ["cpu", "mem", "latency_p99", "error_rate", "throughput"]
 
-        # Group by entity and check window points
-        for entity, group in df_metrics.groupby("entity"):
-            group = group.sort_values("ts")
-            pivoted = group.pivot(index="ts", columns="metric", values="value").dropna()
-            if pivoted.empty:
-                continue
+class Detector:
+    """Thresholds come from fault-free days only, so no label is used to set them."""
 
-            timestamps = pivoted.index.values
-            values = pivoted[metrics].values
+    def fit(self, ts: np.ndarray, values: np.ndarray, train_rows: int) -> Detector:
+        """Learn from the first ``train_rows`` clean windows, set thresholds on the rest."""
+        self.baseline = SeasonalBaseline().fit(ts[:train_rows], values[:train_rows])
+        z = self.baseline.z(ts, values)
+        self.model: Forecaster = train(z[:train_rows])
+        rest = residuals(self.model, z)[train_rows:]
+        self.residual_scale = np.maximum(rest.std(axis=0), 1e-6)
+        scores = self._raw(ts, values)
+        self.thresholds = {
+            name: self._quiet_threshold(score[train_rows:], ts[train_rows:])
+            for name, score in scores.items()
+        }
+        return self
 
-            for idx in range(60, len(timestamps)):
-                ts = int(timestamps[idx])
-                contrib = []
-                max_score = 0.0
+    def _raw(self, ts: np.ndarray, values: np.ndarray) -> dict[str, np.ndarray]:
+        z = self.baseline.z(ts, values)
+        forecast = residuals(self.model, z) / self.residual_scale
+        return {
+            "baseline": np.nan_to_num(np.abs(z)).max(axis=2),
+            "forecast": np.nan_to_num(np.abs(forecast)).max(axis=2),
+        }
 
-                # 1. Baseline check
-                if self.mode in ["combined", "baseline_only"]:
-                    for m_idx, m_name in enumerate(metrics):
-                        val = values[idx, m_idx]
-                        if self.baseline:
-                            z = self.baseline.score(entity, m_name, ts, val)
-                            if abs(z) > threshold:
-                                contrib.append(f"{m_name}_baseline(z={z:.1f})")
-                                max_score = max(max_score, abs(z))
+    @staticmethod
+    def _quiet_threshold(score: np.ndarray, ts: np.ndarray) -> float:
+        """Smallest threshold (in steps of 0.25) without an alert on the clean days."""
+        names = [str(e) for e in range(score.shape[1])]
+        threshold = 2.0
+        while find_incidents(score > threshold, ts, names):
+            threshold += 0.25
+        return threshold
 
-                # 2. Model residual check
-                if self.mode in ["combined", "model_only"] and entity in self.models:
-                    mean, std = self.scalers[entity]
-                    norm_seq = (values[idx - 60 : idx] - mean) / std
-                    x_t = torch.tensor(norm_seq[np.newaxis, :, :], dtype=torch.float32)
-                    with torch.no_grad():
-                        pred = self.models[entity](x_t).numpy()[0, 0]  # first horizon step
-                    actual_norm = (values[idx] - mean) / std
-                    residuals = np.abs(actual_norm - pred)
-                    for m_idx, m_name in enumerate(metrics):
-                        res_z = residuals[m_idx]
-                        if res_z > threshold:
-                            contrib.append(f"{m_name}_residual(z={res_z:.1f})")
-                            max_score = max(max_score, res_z)
+    def over(self, ts: np.ndarray, values: np.ndarray, mode: str) -> np.ndarray:
+        scores = self._raw(ts, values)
+        hits = {name: scores[name] > self.thresholds[name] for name in scores}
+        return hits["baseline"] | hits["forecast"] if mode == "combined" else hits[mode]
 
-                if contrib:
-                    anomalies.append(Anomaly(entity=entity, ts=ts, score=float(max_score), contributing_signals=contrib))
 
-        return anomalies
+def score_incidents(incidents: list[Incident], faults: list[dict], grace_s: int = 300) -> dict:
+    """An incident is right if it starts during a fault; every fault should have one."""
+    delays, wrong, found = {}, 0, {}
+    for number, incident in enumerate(incidents):
+        match = [
+            f
+            for f in faults
+            if incident.detected > f["start"] and incident.start < f["end"] + grace_s
+        ]
+        if not match:
+            wrong += 1
+        for fault in match:
+            if fault["id"] not in found:
+                found[fault["id"]] = number
+                delays[fault["id"]] = max(incident.detected - fault["start"], 0)
+    right = len(incidents) - wrong
+    precision = right / len(incidents) if incidents else 0.0
+    recall = len(found) / len(faults)
+    both = precision + recall
+    by_type: dict[str, list[int]] = {}
+    for fault in faults:
+        by_type.setdefault(fault["type"], []).append(int(fault["id"] in found))
+    return {
+        "incidents": len(incidents),
+        "false_incidents": wrong,
+        "precision": precision,
+        "recall": recall,
+        "f1": 2 * precision * recall / both if both else 0.0,
+        "median_delay_s": float(np.median(list(delays.values()))) if delays else None,
+        "p90_delay_s": float(np.percentile(list(delays.values()), 90)) if delays else None,
+        "found_by_type": {k: f"{sum(v)}/{len(v)}" for k, v in sorted(by_type.items())},
+        "matches": found,
+    }

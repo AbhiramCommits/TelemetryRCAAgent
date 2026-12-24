@@ -1,0 +1,16 @@
+{
+ "windows_by_entity": {
+  "input_rows": 6652800,
+  "batches": 7,
+  "seconds": 17.896301091997884,
+  "rows_per_second": 371741.62223805673,
+  "late_rows_dropped": 0
+ },
+ "logs_by_entity": {
+  "input_rows": 143432,
+  "batches": 1,
+  "seconds": 2.083869958998548,
+  "rows_per_second": 68829.63084171028,
+  "late_rows_dropped": 0
+ }
+}

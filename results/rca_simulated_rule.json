@@ -1,0 +1,1167 @@
+{
+ "agent": "rule",
+ "scores": {
+  "faults": 60,
+  "top1": {
+   "rate": 0.9666666666666667,
+   "low": 0.9166666666666666,
+   "high": 1.0
+  },
+  "top3": {
+   "rate": 0.9666666666666667,
+   "low": 0.9166666666666666,
+   "high": 1.0
+  },
+  "top1_by_type": {
+   "config_error": "12/12",
+   "cpu_saturation": "12/12",
+   "dependency_latency": "12/12",
+   "memory_leak": "10/12",
+   "packet_loss": "12/12"
+  },
+  "unanswered": 0,
+  "false_alarms": 21,
+  "false_alarms_recognised": 20,
+  "faults_dismissed": 0
+ },
+ "seconds_per_case": {
+  "median": 0.055,
+  "p95": 0.084
+ },
+ "cases": [
+  {
+   "id": "incident-00",
+   "root": "postgres-db",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "postgres-db",
+    "search-service",
+    "billing-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.031
+  },
+  {
+   "id": "incident-01",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "kafka-cluster",
+    "storage-node",
+    "core-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.044
+  },
+  {
+   "id": "incident-02",
+   "root": "kafka-cluster",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "kafka-cluster",
+    "auth-service",
+    "search-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.049
+  },
+  {
+   "id": "incident-03",
+   "root": "api-gateway",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "core-router-1",
+    "edge-router-2"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.039
+  },
+  {
+   "id": "incident-04",
+   "root": "api-gateway",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "core-router-1",
+    "edge-router-2"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.046
+  },
+  {
+   "id": "incident-05",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "redis-cache",
+    "storage-node",
+    "edge-router-2"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.036
+  },
+  {
+   "id": "incident-06",
+   "root": "api-gateway",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "core-router-1",
+    "edge-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.06
+  },
+  {
+   "id": "incident-07",
+   "root": "storage-node",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "storage-node",
+    "redis-cache",
+    "billing-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.069
+  },
+  {
+   "id": "incident-08",
+   "root": "core-router-1",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "core-router-1",
+    "edge-router-1",
+    "edge-router-2"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.046
+  },
+  {
+   "id": "incident-09",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "kafka-cluster",
+    "storage-node",
+    "auth-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.057
+  },
+  {
+   "id": "incident-10",
+   "root": "api-gateway",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "core-router-1",
+    "edge-router-2"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.064
+  },
+  {
+   "id": "incident-11",
+   "root": "edge-router-1",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "edge-router-1",
+    "kafka-cluster",
+    "postgres-db"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.067
+  },
+  {
+   "id": "incident-12",
+   "root": "postgres-db",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "postgres-db",
+    "billing-service",
+    "search-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.078
+  },
+  {
+   "id": "incident-13",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "kafka-cluster",
+    "storage-node",
+    "auth-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.086
+  },
+  {
+   "id": "incident-14",
+   "root": "edge-router-1",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "edge-router-1",
+    "redis-cache",
+    "kafka-cluster"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.084
+  },
+  {
+   "id": "incident-15",
+   "root": "edge-router-2",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "edge-router-2",
+    "core-router-1",
+    "edge-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.084
+  },
+  {
+   "id": "incident-16",
+   "root": "postgres-db",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "postgres-db",
+    "billing-service",
+    "search-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.079
+  },
+  {
+   "id": "incident-17",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "storage-node",
+    "kafka-cluster",
+    "edge-router-2"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.073
+  },
+  {
+   "id": "incident-18",
+   "root": "core-router-1",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "core-router-1",
+    "edge-router-1",
+    "edge-router-2"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.075
+  },
+  {
+   "id": "incident-19",
+   "root": "search-service",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "api-gateway",
+    "core-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.072
+  },
+  {
+   "id": "incident-20",
+   "root": "edge-router-1",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "edge-router-1",
+    "search-service",
+    "auth-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.071
+  },
+  {
+   "id": "incident-21",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "storage-node",
+    "kafka-cluster",
+    "search-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.068
+  },
+  {
+   "id": "incident-22",
+   "root": "billing-service",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "core-router-1",
+    "edge-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.064
+  },
+  {
+   "id": "incident-23",
+   "root": "search-service",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "api-gateway",
+    "core-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.061
+  },
+  {
+   "id": "incident-24",
+   "root": "redis-cache",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "redis-cache",
+    "auth-service",
+    "api-gateway"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.066
+  },
+  {
+   "id": "incident-25",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "redis-cache",
+    "postgres-db",
+    "billing-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.062
+  },
+  {
+   "id": "incident-26",
+   "root": "edge-router-1",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "edge-router-1",
+    "core-router-1",
+    "postgres-db"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.066
+  },
+  {
+   "id": "incident-27",
+   "root": "auth-service",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "auth-service",
+    "api-gateway",
+    "core-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.074
+  },
+  {
+   "id": "incident-28",
+   "root": "search-service",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "core-router-1",
+    "auth-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.081
+  },
+  {
+   "id": "incident-29",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "kafka-cluster",
+    "storage-node",
+    "api-gateway"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.071
+  },
+  {
+   "id": "incident-30",
+   "root": "postgres-db",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "postgres-db",
+    "search-service",
+    "billing-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.069
+  },
+  {
+   "id": "incident-31",
+   "root": "storage-node",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "storage-node",
+    "postgres-db",
+    "redis-cache"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.068
+  },
+  {
+   "id": "incident-32",
+   "root": "edge-router-1",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "edge-router-1",
+    "api-gateway",
+    "kafka-cluster"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.071
+  },
+  {
+   "id": "incident-33",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "redis-cache",
+    "edge-router-2",
+    "edge-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.064
+  },
+  {
+   "id": "incident-34",
+   "root": "core-router-1",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "core-router-1",
+    "edge-router-2",
+    "edge-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.041
+  },
+  {
+   "id": "incident-35",
+   "root": "api-gateway",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "core-router-1",
+    "edge-router-2"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.055
+  },
+  {
+   "id": "incident-36",
+   "root": "edge-router-1",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "edge-router-1",
+    "kafka-cluster",
+    "core-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.063
+  },
+  {
+   "id": "incident-37",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "storage-node",
+    "search-service",
+    "edge-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.07
+  },
+  {
+   "id": "incident-38",
+   "root": "api-gateway",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "core-router-1",
+    "edge-router-2"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.07
+  },
+  {
+   "id": "incident-39",
+   "root": "auth-service",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "auth-service",
+    "api-gateway",
+    "core-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.069
+  },
+  {
+   "id": "incident-40",
+   "root": "postgres-db",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "postgres-db",
+    "billing-service",
+    "search-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.063
+  },
+  {
+   "id": "incident-41",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "storage-node",
+    "redis-cache",
+    "edge-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.064
+  },
+  {
+   "id": "incident-42",
+   "root": "search-service",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "api-gateway",
+    "edge-router-2"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.063
+  },
+  {
+   "id": "incident-43",
+   "root": "core-router-1",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "core-router-1",
+    "edge-router-2",
+    "edge-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.033
+  },
+  {
+   "id": "incident-44",
+   "root": "search-service",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "api-gateway",
+    "core-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.028
+  },
+  {
+   "id": "incident-45",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "storage-node",
+    "kafka-cluster",
+    "api-gateway"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.028
+  },
+  {
+   "id": "incident-46",
+   "root": "edge-router-2",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "edge-router-2",
+    "edge-router-1",
+    "storage-node"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.028
+  },
+  {
+   "id": "incident-47",
+   "root": "storage-node",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "storage-node",
+    "postgres-db",
+    "search-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.027
+  },
+  {
+   "id": "incident-48",
+   "root": "search-service",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "api-gateway",
+    "core-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.028
+  },
+  {
+   "id": "incident-49",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "storage-node",
+    "auth-service",
+    "search-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.027
+  },
+  {
+   "id": "incident-50",
+   "root": "edge-router-1",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "edge-router-1",
+    "billing-service",
+    "search-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.028
+  },
+  {
+   "id": "incident-51",
+   "root": null,
+   "type": null,
+   "fault": true,
+   "ranking": [
+    "kafka-cluster",
+    "auth-service",
+    "search-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.029
+  },
+  {
+   "id": "incident-52",
+   "root": "edge-router-1",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "edge-router-1",
+    "search-service",
+    "api-gateway"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.028
+  },
+  {
+   "id": "incident-53",
+   "root": "edge-router-2",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "edge-router-2",
+    "api-gateway",
+    "storage-node"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.029
+  },
+  {
+   "id": "incident-54",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "kafka-cluster",
+    "storage-node",
+    "postgres-db"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.03
+  },
+  {
+   "id": "incident-55",
+   "root": "billing-service",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "billing-service",
+    "api-gateway",
+    "core-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.03
+  },
+  {
+   "id": "incident-56",
+   "root": "postgres-db",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "postgres-db",
+    "search-service",
+    "billing-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.029
+  },
+  {
+   "id": "incident-57",
+   "root": "kafka-cluster",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "kafka-cluster",
+    "api-gateway",
+    "search-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.029
+  },
+  {
+   "id": "incident-58",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "edge-router-1",
+    "redis-cache",
+    "storage-node"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.03
+  },
+  {
+   "id": "incident-59",
+   "root": "postgres-db",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "postgres-db",
+    "search-service",
+    "billing-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.028
+  },
+  {
+   "id": "incident-60",
+   "root": "kafka-cluster",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "kafka-cluster",
+    "search-service",
+    "api-gateway"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.034
+  },
+  {
+   "id": "incident-61",
+   "root": "api-gateway",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "api-gateway",
+    "core-router-1",
+    "edge-router-2"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.029
+  },
+  {
+   "id": "incident-62",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "redis-cache",
+    "postgres-db",
+    "billing-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.029
+  },
+  {
+   "id": "incident-63",
+   "root": "kafka-cluster",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "kafka-cluster",
+    "search-service",
+    "auth-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.029
+  },
+  {
+   "id": "incident-64",
+   "root": "search-service",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "api-gateway",
+    "core-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.028
+  },
+  {
+   "id": "incident-65",
+   "root": "storage-node",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "storage-node",
+    "redis-cache",
+    "postgres-db"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.028
+  },
+  {
+   "id": "incident-66",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "kafka-cluster",
+    "storage-node",
+    "billing-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.033
+  },
+  {
+   "id": "incident-67",
+   "root": "search-service",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "api-gateway",
+    "core-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.03
+  },
+  {
+   "id": "incident-68",
+   "root": "auth-service",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "auth-service",
+    "api-gateway",
+    "core-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.028
+  },
+  {
+   "id": "incident-69",
+   "root": "edge-router-2",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "edge-router-2",
+    "storage-node",
+    "kafka-cluster"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.028
+  },
+  {
+   "id": "incident-70",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "postgres-db",
+    "redis-cache",
+    "kafka-cluster"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.028
+  },
+  {
+   "id": "incident-71",
+   "root": "edge-router-1",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "edge-router-1",
+    "postgres-db",
+    "core-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.028
+  },
+  {
+   "id": "incident-72",
+   "root": "kafka-cluster",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "kafka-cluster",
+    "search-service",
+    "auth-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.039
+  },
+  {
+   "id": "incident-73",
+   "root": "redis-cache",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "redis-cache",
+    "auth-service",
+    "api-gateway"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.063
+  },
+  {
+   "id": "incident-74",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "storage-node",
+    "kafka-cluster",
+    "core-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.061
+  },
+  {
+   "id": "incident-75",
+   "root": "search-service",
+   "type": "cpu_saturation",
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "api-gateway",
+    "core-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.061
+  },
+  {
+   "id": "incident-76",
+   "root": "storage-node",
+   "type": "memory_leak",
+   "fault": true,
+   "ranking": [
+    "storage-node",
+    "postgres-db",
+    "redis-cache"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.03
+  },
+  {
+   "id": "incident-77",
+   "root": "postgres-db",
+   "type": "dependency_latency",
+   "fault": true,
+   "ranking": [
+    "postgres-db",
+    "billing-service",
+    "search-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.037
+  },
+  {
+   "id": "incident-78",
+   "root": null,
+   "type": null,
+   "fault": false,
+   "ranking": [
+    "redis-cache",
+    "postgres-db",
+    "edge-router-2"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.116
+  },
+  {
+   "id": "incident-79",
+   "root": "search-service",
+   "type": "packet_loss",
+   "fault": true,
+   "ranking": [
+    "search-service",
+    "api-gateway",
+    "core-router-1"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.121
+  },
+  {
+   "id": "incident-80",
+   "root": "edge-router-2",
+   "type": "config_error",
+   "fault": true,
+   "ranking": [
+    "edge-router-2",
+    "kafka-cluster",
+    "auth-service"
+   ],
+   "reason": "rule",
+   "steps": [],
+   "seconds": 0.096
+  }
+ ]
+}
